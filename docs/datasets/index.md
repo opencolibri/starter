@@ -31,7 +31,8 @@ another dataset replaces it, and the rest of the channel (its orders, its custom
 
 The dataset becomes the only catalog of the channel: the products it does not hold (the Sylius demo clothes of the
 default fixtures, the products you created) are taken out of the channel, not deleted, so the orders keep them and the
-admin can put them back. The taxons of the dataset get no description (the Sylius taxon fixture would write a lorem
+admin can put them back. A [demo shop](../sales-kit/shops.md) loaded into the default channel only replaces its own
+catalog. The taxons of the dataset get no description (the Sylius taxon fixture would write a lorem
 ipsum one).
 
 Under the hood, the task writes the fixtures of the catalog into the app (`config/sylius/fixtures/import/catalog/`),

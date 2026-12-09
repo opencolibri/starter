@@ -89,6 +89,18 @@ final class CatalogFixturesTest extends TestCase
         );
     }
 
+    public function testLeavesTheOtherProductsOfTheDefaultChannelToANonExclusiveCatalog(): void
+    {
+        // A demo shop of the sales kit loaded into the default channel only replaces its own catalog.
+        $dataset = $this->dataset([['name' => 'Wine']], [['title' => 'Margaux', 'collection_name' => 'Wine', 'price_eur' => 62]]);
+        $catalog = CatalogFixtures::build($dataset, new CatalogTarget('cave', 'Cave'));
+
+        static::assertSame(
+            [['channel' => 'WEB_STORE', 'menu_taxon' => 'cave_category']],
+            $this->custom($catalog->files['channel_access'], 'import_channel_access'),
+        );
+    }
+
     public function testBuildsADedicatedChannel(): void
     {
         $dataset = $this->dataset([['name' => 'Tea']], [['title' => 'Sencha', 'collection_name' => 'Tea', 'price_eur' => 9.5]]);

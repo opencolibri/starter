@@ -126,10 +126,11 @@ final class CatalogFixtures
                     $target->channelCode => self::channel($target),
                 ]),
                 'channel_access' => self::suite('import_channel_access', 'import_channel_access', [
-                    // A dedicated channel gets its menu taxon when it is created. The default channel shows the
-                    // catalog only: the products loaded before it (the Sylius demo data) are taken out of it.
+                    // A dedicated channel gets its menu taxon when it is created. An exclusive catalog takes the
+                    // other products (the Sylius demo data) out of the default channel.
                     $target->isDefaultChannel()
-                        ? ['channel' => $target->channelCode, 'menu_taxon' => $target->menuTaxonCode(), 'exclusive_prefix' => $target->codePrefix()]
+                        ? ['channel' => $target->channelCode, 'menu_taxon' => $target->menuTaxonCode()]
+                            + ($target->exclusive ? ['exclusive_prefix' => $target->codePrefix()] : [])
                         : ['channel' => $target->channelCode],
                 ]),
                 'products' => self::suite('import_products', 'import_product', $productEntries),
