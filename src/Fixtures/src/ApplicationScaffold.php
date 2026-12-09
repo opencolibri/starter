@@ -28,6 +28,7 @@ final class ApplicationScaffold
         'src/Command/ResetImportChannelCommand.php',
         'src/Fixture/ImportChannelAccessFixture.php',
         'src/Fixture/ImportProductPriceFixture.php',
+        'src/Fixture/ImportTaxonFixture.php',
         'src/Fixture/ImportTaxonImageFixture.php',
         'config/sylius/taxon_images.yaml',
     ];

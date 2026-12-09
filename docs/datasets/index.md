@@ -26,11 +26,13 @@ castor sylius:dataset:unload          # remove it
 
 `sylius:dataset:load` puts the catalog into the default channel (`WEB_STORE`, created by the `app` fixture suite):
 taxons under a root taxon used as the channel menu, products with their image, prices (a few of them on promo). Loading
-another dataset replaces it, and the rest of the channel (its orders, its admins, the products you created) is kept.
+another dataset replaces it, and the rest of the channel (its orders, its customers, its admins) is kept.
 `--limit` caps the number of products.
 
-Start from a store without products with `castor app:db:fixtures app` first: the default fixtures add clothing to the
-channel.
+The dataset becomes the only catalog of the channel: the products it does not hold (the Sylius demo clothes of the
+default fixtures, the products you created) are taken out of the channel, not deleted, so the orders keep them and the
+admin can put them back. The taxons of the dataset get no description (the Sylius taxon fixture would write a lorem
+ipsum one).
 
 Under the hood, the task writes the fixtures of the catalog into the app (`config/sylius/fixtures/import/catalog/`),
 mirrors the images of the dataset into `var/import/catalog/media/` (the containers loading the fixtures only mount the
