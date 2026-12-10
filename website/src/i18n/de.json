@@ -32,7 +32,11 @@
     "salesKit": "Sales Kit",
     "devKit": "Dev-Kit",
     "github": "GitHub ↗",
-    "menu": "Menü"
+    "menu": "Menü",
+    "theme": "Farbschema",
+    "themeAuto": "Automatisch (System)",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel"
   },
   "hero": {
     "title": "Ihr souveräner Onlineshop, startklar in wenigen Tagen.",

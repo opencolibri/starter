@@ -32,7 +32,11 @@
     "salesKit": "Kit commercial",
     "devKit": "Dev-kit",
     "github": "GitHub ↗",
-    "menu": "Menu"
+    "menu": "Menu",
+    "theme": "Thème",
+    "themeAuto": "Auto (système)",
+    "themeLight": "Clair",
+    "themeDark": "Sombre"
   },
   "hero": {
     "title": "Votre boutique e‑commerce souveraine, prête en quelques jours.",
