@@ -1,5 +1,6 @@
 ---
 import LangSwitcher from './LangSwitcher.astro';
+import ThemeSwitcher from './ThemeSwitcher.astro';
 import type { Locale, Translations } from '../i18n/utils';
 
 interface Props {
@@ -36,6 +37,7 @@ const opencolibri = 'https://opencolibri.org/';
       <a href="#sales-kit">{t.nav.salesKit}</a>
       <a href="#dev-kit">{t.nav.devKit}</a>
       <a href="#developpeurs">{t.nav.developers}</a>
+      <ThemeSwitcher t={t} />
       <a href={repo} target="_blank" rel="noopener" class="btn btn-ghost nav-github">{t.nav.github}</a>
       <a href={docs} target="_blank" rel="noopener" class="btn btn-primary nav-cta">{t.found.ctaDoc}</a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label={t.nav.menu}>

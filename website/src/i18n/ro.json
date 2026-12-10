@@ -32,7 +32,11 @@
     "salesKit": "Kit de vânzări",
     "devKit": "Dev-kit",
     "github": "GitHub ↗",
-    "menu": "Meniu"
+    "menu": "Meniu",
+    "theme": "Temă",
+    "themeAuto": "Automat (sistem)",
+    "themeLight": "Luminoasă",
+    "themeDark": "Întunecată"
   },
   "hero": {
     "title": "Magazinul tău online independent, gata în câteva zile.",
