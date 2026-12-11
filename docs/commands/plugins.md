@@ -96,9 +96,10 @@ list `http://` URLs. `sylius:remove sitemap` also deletes the generated files.
 
 Deliver the orders: carriers and pickup points at checkout.
 
-| Plugin       | Description                                                                       | License |
-|--------------|-----------------------------------------------------------------------------------|---------|
-| pickup_point | Pickup point chosen at checkout, for the shipping methods of a carrier, by Setono | `MIT`   |
+| Plugin        | Description                                                                                            | License |
+|---------------|--------------------------------------------------------------------------------------------------------|---------|
+| mondial_relay | Mondial Relay pickup points at checkout, a provider of the Setono Pickup Point plugin, by OpenColibri  | `MIT`   |
+| pickup_point  | Pickup point chosen at checkout, for the shipping methods of a carrier, by Setono                      | `MIT`   |
 
 `pickup_point` installs `setono/sylius-pickup-point-plugin` 2.x, the one for Sylius 2, still in alpha: a shipping
 method given a pickup point provider (**Configuration > Shipping methods**, **Pickup point provider**) asks the customer
@@ -110,6 +111,13 @@ it (`setono/dao-bundle`, `setono/gls-webservice-bundle`, `setono/post-nord-bundl
 your own service with the `#[AsProvider]` attribute; the `dev` and `test` environments get a Faker provider, which
 returns fake points, never enabled in production. No shipping method asks for a pickup point until you give it a
 provider. `sylius:remove pickup_point` drops the providers of the shipping methods and the chosen pickup points.
+
+`mondial_relay` adds the Mondial Relay pickup points ("Points Relais") as a provider of `pickup_point`, which it
+installs first when the shop lacks it: it installs `opencolibri/sylius-mondial-relay-plugin` 0.x, and needs the PHP
+`soap` extension, which the Docker image has. It adds the configuration and the empty `MONDIAL_RELAY_BRAND` and
+`MONDIAL_RELAY_PRIVATE_KEY` of `.env`: set your merchant brand code and private key in `.env.local`, then choose
+**Mondial Relay** as the **Pickup point provider** of a shipping method. `sylius:remove mondial_relay` removes the
+provider from the shipping methods that used it.
 
 ### Orders and customers
 
@@ -221,6 +229,7 @@ castor sylius:remove invoicing cms
 | invoicing              | Invoicing plugin for Sylius, by Sylius                                           | `MIT`      |
 | live_one_page_checkout | Remove the one page checkout, back to the checkout steps, by Sylius              | `BUSL-1.1` |
 | mollie                 | Mollie payment gateway (cards, iDEAL, Bancontact, Klarna...), by Sylius          | `MIT`      |
+| mondial_relay          | Remove the Mondial Relay pickup points, by OpenColibri                           | `MIT`      |
 | paypal                 | PayPal payment gateway (PayPal Commerce Platform), by Sylius                     | `MIT`      |
 | pickup_point           | Remove the Pickup Point plugin and the chosen pickup points, by Setono           | `MIT`      |
 | recaptcha              | Remove Google reCAPTCHA v3 from customer registration, by karser                 | `MIT`      |
