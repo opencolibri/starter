@@ -67,6 +67,11 @@ $tasks = [
     $plugin('Sylius Product Bundle Plugin', 'castor sylius:add product_bundle', [
         'src/Plugins/src/Installer/ProductBundleInstaller.php',
     ]),
+    $plugin('Setono Pickup Point Plugin', 'castor sylius:add pickup_point && castor sylius:remove pickup_point', [
+        'src/Plugins/src/Installer/PickupPointInstaller.php',
+        'src/Plugins/src/Remover/PickupPointRemover.php',
+        'src/Plugins/resources/pickup_point/',
+    ]),
     $plugin('Setono Terms Plugin', 'castor sylius:add terms && castor sylius:remove terms', [
         'src/Plugins/src/Installer/TermsInstaller.php',
         'src/Plugins/src/Remover/TermsRemover.php',

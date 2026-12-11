@@ -90,6 +90,25 @@ a schedule (once a day, say) in production, so new products show up. Their URLs 
 scheme of `DEFAULT_URI` (`http://localhost` in `.env`): set it to your `https://` URL in production, or the sitemaps
 list `http://` URLs. `sylius:remove sitemap` also deletes the generated files.
 
+### Shipping
+
+Deliver the orders: carriers and pickup points at checkout.
+
+| Plugin       | Description                                                                       | License |
+|--------------|-----------------------------------------------------------------------------------|---------|
+| pickup_point | Pickup point chosen at checkout, for the shipping methods of a carrier, by Setono | `MIT`   |
+
+`pickup_point` installs `setono/sylius-pickup-point-plugin` 2.x, the one for Sylius 2, still in alpha: a shipping
+method given a pickup point provider (**Configuration > Shipping methods**, **Pickup point provider**) asks the customer
+to choose one of its pickup points on the shipping step of the checkout, near the shipping address. The points are
+fetched once the page is shown, so a slow carrier never blocks it, and the chosen point is shown on the admin order.
+It wires its interfaces and traits onto the `Shipment` and `ShippingMethod` entities. The plugin ships no migration:
+its columns are migrated by the one generated on install. The providers come from the carrier bundles installed next to
+it (`setono/dao-bundle`, `setono/gls-webservice-bundle`, `setono/post-nord-bundle`, Danish carriers so far), or from
+your own service with the `#[AsProvider]` attribute; the `dev` and `test` environments get a Faker provider, which
+returns fake points, never enabled in production. No shipping method asks for a pickup point until you give it a
+provider. `sylius:remove pickup_point` drops the providers of the shipping methods and the chosen pickup points.
+
 ### Orders and customers
 
 What happens after the checkout, and what customers keep.
@@ -180,6 +199,7 @@ castor sylius:remove invoicing cms
 | live_one_page_checkout | Remove the one page checkout, back to the checkout steps, by Sylius              | `BUSL-1.1` |
 | mollie                 | Mollie payment gateway (cards, iDEAL, Bancontact, Klarna...), by Sylius          | `MIT`      |
 | paypal                 | PayPal payment gateway (PayPal Commerce Platform), by Sylius                     | `MIT`      |
+| pickup_point           | Remove the Pickup Point plugin and the chosen pickup points, by Setono           | `MIT`      |
 | recaptcha              | Remove Google reCAPTCHA v3 from customer registration, by karser                 | `MIT`      |
 | seo                    | Remove the SEO plugin and its SEO contents, by Dedi                              | `MIT`      |
 | sitemap                | Remove the sitemap plugin and its generated sitemaps, by Stefan Doorn            | `MIT`      |
@@ -192,7 +212,7 @@ castor sylius:remove invoicing cms
 A migration that ran in production cannot be taken back by deleting it: commit the migrations the plugins generate
 in the `migrations/` folder of the shop, so every environment follows.
 
-- Plugins that add tables or columns without shipping migrations (`2fa`, `media`, `seo`, `terms`) generate theirs on install,
+- Plugins that add tables or columns without shipping migrations (`2fa`, `media`, `pickup_point`, `seo`, `terms`) generate theirs on install,
   with `doctrine:migrations:diff` restricted to the tables they change: it follows the installed plugin version and
   the database platform, and the schema drift of the other tables stays out of it.
 - `sylius:remove` first tells whether the plugin may have been deployed, from git: its package is in the committed

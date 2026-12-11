@@ -31,8 +31,8 @@ reads it to tell from `composer.json` whether the plugin is installed, and the i
 the installed plugins. Omit it for a plugin that requires no package.
 
 The optional `group` of an installer is the category of the plugin, the one the [dev-kit](../dev-kit/index.md) groups
-and filters the plugins by: `GroupedPluginInstallerInterface::PAYMENT` (`'payment'`), `SECURITY`, `CATALOG`, `ORDERS`
-or `DEVELOPER` (see `PluginCategory`), or a name of your own, shown as its own category. A payment gateway
+and filters the plugins by: `GroupedPluginInstallerInterface::PAYMENT` (`'payment'`), `SECURITY`, `CATALOG`, `SHIPPING`,
+`ORDERS` or `DEVELOPER` (see `PluginCategory`), or a name of your own, shown as its own category. A payment gateway
 (`PAYMENT`) is also offered next to Adyen, Stripe, Mollie and PayPal when `castor docker:service:install sylius` asks which
 payment gateways to add. A class implements `GroupedPluginInstallerInterface` for the same result.
 
