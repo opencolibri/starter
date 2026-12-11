@@ -61,8 +61,15 @@ $tasks = [
         'src/Plugins/src/Installer/LiveOnePageCheckoutInstaller.php',
         'src/Plugins/src/Remover/LiveOnePageCheckoutRemover.php',
     ]),
-    $plugin('Sylius Refund Plugin', 'castor sylius:add refund', [
+    // Sylius-Standard ships both: Adyen requires Refund, so they are removed together (Adyen first), and adding Adyen
+    // installs Refund first.
+    $plugin('Sylius Adyen and Refund Plugins', 'castor sylius:remove adyen refund && castor sylius:add adyen', [
+        'src/Plugins/src/Installer/AdyenInstaller.php',
+        'src/Plugins/src/Remover/AdyenRemover.php',
         'src/Plugins/src/Installer/RefundInstaller.php',
+        'src/Plugins/src/Remover/RefundRemover.php',
+        'src/Plugins/resources/refund/',
+        'src/Plugins/src/PluginDependencies.php',
     ]),
     $plugin('Sylius Product Bundle Plugin', 'castor sylius:add product_bundle', [
         'src/Plugins/src/Installer/ProductBundleInstaller.php',

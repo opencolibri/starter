@@ -16,10 +16,10 @@ Themes work the same way, see [Your own themes](../themes/custom-themes.md).
 The attributes live in `OpenColibri\Starter\Plugins\Attribute`, take a required `name` argument, and can be put on a
 function or on a class.
 
-| Attribute                                                                                     | Command                       | Called when                      |
-|-----------------------------------------------------------------------------------------------|-------------------------------|----------------------------------|
-| `#[AsPluginInstaller(name: '…', description: '…', package: '…', group: '…', license: '…')]` | `castor sylius:add <name>`    | `sylius:add` picks the plugin    |
-| `#[AsPluginRemover(name: '…', description: '…')]`                                             | `castor sylius:remove <name>` | `sylius:remove` picks the plugin |
+| Attribute                                                                                                    | Command                       | Called when                      |
+|--------------------------------------------------------------------------------------------------------------|-------------------------------|----------------------------------|
+| `#[AsPluginInstaller(name: '…', description: '…', package: '…', group: '…', license: '…', requires: ['…'])]` | `castor sylius:add <name>`    | `sylius:add` picks the plugin    |
+| `#[AsPluginRemover(name: '…', description: '…')]`                                                            | `castor sylius:remove <name>` | `sylius:remove` picks the plugin |
 
 `name` is the identifier you type on the command line, so keep it shell friendly: lowercase letters and underscores.
 
@@ -39,6 +39,13 @@ payment gateways to add. A class implements `GroupedPluginInstallerInterface` fo
 The optional `license` of an installer is the SPDX identifier of the license of the plugin (`MIT`, `BUSL-1.1`...):
 the interactive prompts of `sylius:add` and `sylius:remove` show it in brackets after the description, and the
 dev-kit **Plugins** page next to the plugin. A class implements `LicensedPluginInstallerInterface` for the same result.
+
+The optional `requires` of an installer lists the names of the plugins it needs, such as `['pickup_point']` for a
+carrier offering pickup points: `sylius:add` installs them first when the shop lacks them, and `sylius:remove` refuses to
+remove them while your plugin is installed (see [Plugin dependencies](plugins.md#plugin-dependencies)). List the plugin
+even when your Composer package already requires its package: the installer of the required plugin is what wires it
+into the shop (bundle, entities, migrations), and what lets the starter tell it is installed. A class implements
+`DependentPluginInstallerInterface` for the same result. A plugin requiring an unknown plugin installs nothing.
 
 ## Declaring a plugin
 
