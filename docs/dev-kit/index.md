@@ -144,8 +144,12 @@ plugins (removals first), channel, theme, dataset. The dev-kit stops at the firs
 once fixed, it picks up where it stopped.
 
 Removing a plugin rolls back its migrations, and the Sylius demo data (`dataset: sylius`) purge the database: the
-dev-kit asks before these steps, or runs them with `--yes`. Plugins without a remover (`media`, `product_bundle`,
-`refund`) cannot be removed by the dev-kit.
+dev-kit asks before these steps, or runs them with `--yes`. Plugins without a remover (`media`, `product_bundle`) cannot
+be removed by the dev-kit.
+
+A plugin comes with the plugins it requires (see [Plugin dependencies](../commands/plugins.md#plugin-dependencies)),
+listed in the manifest or not: `plugins: [adyen]` installs `refund` too, and keeps it. The **Plugins** page checks and
+locks them while a checked plugin requires them, and the TUI refuses to uncheck them.
 
 ## What the dev-kit reads
 
