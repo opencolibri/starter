@@ -79,6 +79,11 @@ $tasks = [
         'src/Plugins/src/Remover/PickupPointRemover.php',
         'src/Plugins/resources/pickup_point/',
     ]),
+    // Adding Mondial Relay installs Pickup Point first, which is removed after it.
+    $plugin('OpenColibri Mondial Relay Plugin', 'castor sylius:add mondial_relay && castor sylius:remove mondial_relay pickup_point', [
+        'src/Plugins/src/Installer/MondialRelayInstaller.php',
+        'src/Plugins/src/Remover/MondialRelayRemover.php',
+    ]),
     $plugin('Setono Terms Plugin', 'castor sylius:add terms && castor sylius:remove terms', [
         'src/Plugins/src/Installer/TermsInstaller.php',
         'src/Plugins/src/Remover/TermsRemover.php',
