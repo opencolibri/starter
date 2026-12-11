@@ -11,6 +11,11 @@ namespace OpenColibri\Starter\Fixtures;
  *
  * The default channel (WEB_STORE, created by the app fixture suite) is kept on reset: only the catalog is removed.
  * Any other channel is dedicated to the catalog: it is created on load, and removed on reset.
+ *
+ * An exclusive catalog is the only one its channel shows: the other products of the channel (the Sylius demo data,
+ * products created by hand) are taken out of it on load. sylius:dataset:load fills the default channel this way, as
+ * the one shop of the instance; a demo shop of the sales kit loaded into the default channel only replaces its own
+ * catalog.
  */
 final readonly class CatalogTarget
 {
@@ -22,6 +27,7 @@ final readonly class CatalogTarget
     /**
      * @param string|null $hostname      hostname of a dedicated channel (ignored on the default channel)
      * @param string|null $customerEmail a customer created with the catalog, removed when it is reset
+     * @param bool        $exclusive     the channel shows this catalog only (see above)
      */
     public function __construct(
         public string $key,
@@ -29,6 +35,7 @@ final readonly class CatalogTarget
         public string $channelCode = self::DEFAULT_CHANNEL,
         public ?string $hostname = null,
         public ?string $customerEmail = null,
+        public bool $exclusive = false,
     ) {
         if ('' === $this->codePrefix() || !preg_match('/^[a-z0-9][a-z0-9_-]*$/', $key)) {
             throw new \InvalidArgumentException(\sprintf('Invalid catalog key "%s": use lowercase letters, digits, "-" and "_".', $key));
@@ -37,7 +44,7 @@ final readonly class CatalogTarget
 
     public static function defaultChannel(string $name): self
     {
-        return new self(self::DEFAULT_KEY, $name);
+        return new self(self::DEFAULT_KEY, $name, exclusive: true);
     }
 
     public function isDefaultChannel(): bool

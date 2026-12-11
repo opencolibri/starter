@@ -111,11 +111,12 @@ final class CatalogFixtures
 
         return new GeneratedCatalog(
             files: [
-                'taxons' => self::suite('import_taxons', 'taxon', [
+                'taxons' => self::suite('import_taxons', 'import_taxon', [
                     $target->menuTaxonCode() => [
                         'code' => $target->menuTaxonCode(),
                         'name' => 'Category',
                         'slug' => Codes::slug($target->menuTaxonCode()),
+                        'description' => null,
                         'children' => self::taxonChildren($taxons, null),
                     ],
                 ]),
@@ -125,9 +126,11 @@ final class CatalogFixtures
                     $target->channelCode => self::channel($target),
                 ]),
                 'channel_access' => self::suite('import_channel_access', 'import_channel_access', [
-                    // A dedicated channel gets its menu taxon when it is created.
+                    // A dedicated channel gets its menu taxon when it is created. An exclusive catalog takes the
+                    // other products (the Sylius demo data) out of the default channel.
                     $target->isDefaultChannel()
                         ? ['channel' => $target->channelCode, 'menu_taxon' => $target->menuTaxonCode()]
+                            + ($target->exclusive ? ['exclusive_prefix' => $target->codePrefix()] : [])
                         : ['channel' => $target->channelCode],
                 ]),
                 'products' => self::suite('import_products', 'import_product', $productEntries),
@@ -330,13 +333,16 @@ final class CatalogFixtures
                 continue;
             }
 
+            // A dataset gives no collection description: without one, the Sylius taxon fixture writes a Faker
+            // paragraph (lorem ipsum) on the taxon page, in every locale.
             $child = [
                 'code' => $taxon['code'],
                 'name' => $taxon['name'],
                 'slug' => $taxon['slug'],
+                'description' => null,
                 'translations' => array_fill_keys(
                     CoreFixtures::defaultChannelLocaleCodes(),
-                    ['name' => $taxon['name'], 'slug' => $taxon['slug']],
+                    ['name' => $taxon['name'], 'slug' => $taxon['slug'], 'description' => null],
                 ),
             ];
 

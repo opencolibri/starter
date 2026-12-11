@@ -51,6 +51,13 @@ final class CatalogFixturesTest extends TestCase
         $root = $this->custom($catalog->files['taxons'], 'import_taxons')['catalog_category'];
         static::assertSame('catalog-category', $root['slug']);
         static::assertSame(['catalog_red_wines', 'catalog_white_wines'], array_column($root['children'], 'code'));
+        // Without a description, the Sylius taxon fixture would write a Faker paragraph on the taxon pages.
+        static::assertNull($root['description']);
+        static::assertNull($root['children'][0]['description']);
+        static::assertSame(
+            ['en_US' => null, 'fr_FR' => null],
+            array_map(static fn(array $translation): mixed => $translation['description'], $root['children'][0]['translations']),
+        );
 
         $products = $this->custom($catalog->files['products'], 'import_products');
         static::assertSame('catalog_margaux', $products[0]['code']);
@@ -73,10 +80,23 @@ final class CatalogFixturesTest extends TestCase
             [['taxon' => 'catalog_red_wines', 'path' => '%kernel.project_dir%/var/import/catalog/media/red.webp', 'type' => 'main']],
             $this->custom($catalog->files['taxon_images'], 'import_taxon_images'),
         );
-        // The default channel exists already: it only gets the menu taxon.
+        // The default channel exists already: it gets the menu taxon, and shows only the catalog (the products
+        // loaded before it, such as the Sylius demo data, are taken out of the channel).
         static::assertSame([], $catalog->files['channel']);
         static::assertSame(
-            [['channel' => 'WEB_STORE', 'menu_taxon' => 'catalog_category']],
+            [['channel' => 'WEB_STORE', 'menu_taxon' => 'catalog_category', 'exclusive_prefix' => 'catalog']],
+            $this->custom($catalog->files['channel_access'], 'import_channel_access'),
+        );
+    }
+
+    public function testLeavesTheOtherProductsOfTheDefaultChannelToANonExclusiveCatalog(): void
+    {
+        // A demo shop of the sales kit loaded into the default channel only replaces its own catalog.
+        $dataset = $this->dataset([['name' => 'Wine']], [['title' => 'Margaux', 'collection_name' => 'Wine', 'price_eur' => 62]]);
+        $catalog = CatalogFixtures::build($dataset, new CatalogTarget('cave', 'Cave'));
+
+        static::assertSame(
+            [['channel' => 'WEB_STORE', 'menu_taxon' => 'cave_category']],
             $this->custom($catalog->files['channel_access'], 'import_channel_access'),
         );
     }
