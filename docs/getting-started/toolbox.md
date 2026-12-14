@@ -75,3 +75,4 @@ runs on a server without Docker or inside a container that already has the appli
 | `COLIBRI_STARTER_RUNNER`          | `docker`   | `docker` or `local`                                          |
 | `COLIBRI_STARTER_PHP_BINARY`      | `php`      | PHP binary used for `php …` and `bin/console …` commands     |
 | `COLIBRI_STARTER_COMPOSER_BINARY` | `composer` | Composer command used for `composer …` commands              |
+| `COLIBRI_STARTER_PHP_MEMORY_LIMIT` | `1G`      | `memory_limit` of the `php …` and `bin/console …` commands, as in the builder; empty keeps the one of PHP |
