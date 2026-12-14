@@ -252,6 +252,7 @@ castor sylius:remove invoicing cms
 | mondial_relay          | Remove the Mondial Relay pickup points, by OpenColibri                           | `MIT`      |
 | paypal                 | PayPal payment gateway (PayPal Commerce Platform), by Sylius                     | `MIT`      |
 | pickup_point           | Remove the Pickup Point plugin and the chosen pickup points, by Setono           | `MIT`      |
+| product_bundle         | Remove the product bundles, by Sylius                                            | `MIT`      |
 | recaptcha              | Remove Google reCAPTCHA v3 from customer registration, by karser                 | `MIT`      |
 | refund                 | Remove the refunds and their credit memos, by Sylius                             | `MIT`      |
 | seo                    | Remove the SEO plugin and its SEO contents, by Dedi                              | `MIT`      |
