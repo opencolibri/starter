@@ -79,6 +79,18 @@ $tasks = [
         'src/Plugins/src/Remover/PickupPointRemover.php',
         'src/Plugins/resources/pickup_point/',
     ]),
+    // Adding Mondial Relay installs Pickup Point first, which is removed after it.
+    $plugin('OpenColibri Mondial Relay Plugin', 'castor sylius:add mondial_relay && castor sylius:remove mondial_relay pickup_point', [
+        'src/Plugins/src/Installer/MondialRelayInstaller.php',
+        'src/Plugins/src/Remover/MondialRelayRemover.php',
+    ]),
+    // Adding Chronopost installs Pickup Point and Shipping Export first, which are removed after it.
+    $plugin('Waaz Chronopost and BitBag Shipping Export Plugins', 'castor sylius:add chronopost && castor sylius:remove chronopost shipping_export pickup_point', [
+        'src/Plugins/src/Installer/ChronopostInstaller.php',
+        'src/Plugins/src/Remover/ChronopostRemover.php',
+        'src/Plugins/src/Installer/ShippingExportInstaller.php',
+        'src/Plugins/src/Remover/ShippingExportRemover.php',
+    ]),
     $plugin('Setono Terms Plugin', 'castor sylius:add terms && castor sylius:remove terms', [
         'src/Plugins/src/Installer/TermsInstaller.php',
         'src/Plugins/src/Remover/TermsRemover.php',
