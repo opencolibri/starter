@@ -26,6 +26,12 @@ or an instance adds its own pages (`opencolibri_dev_kit.pages`, see the README o
 **Apply** runs it. The run is followed in the tasks panel, step by step, and the page reloads once it finishes. The
 history lists every state an apply brought the shop to, and plans the way back to any of them.
 
+![The dashboard of the dev-kit admin: a card per setting, with what the shop runs now](../images/dev-kit-admin-dashboard.webp)
+
+| Storefront | Plugins | History |
+|---|---|---|
+| ![The storefront page: a new theme picked, its plan in the sidebar](../images/dev-kit-admin-storefront.webp) | ![The plugins page: a plugin checked, its plan in the sidebar](../images/dev-kit-admin-plugins.webp) | ![The history page: the states an apply brought the shop to](../images/dev-kit-admin-history.webp) |
+
 `castor dev-kit:init` installs it (`--no-admin` to skip it): a small Symfony app (AssetMapper, Tailwind) in the
 `dev-kit/` directory of the project, run as a Symfony service of the stack next to the Sylius one
 (`castor docker:service:install dev-kit` does the same alone). It has no login: it only drives your local shop. The
@@ -48,6 +54,11 @@ holds its settings (secret, URLs of castor-api, of the admin and of the storefro
 ### Your own dataset
 
 The **Catalog** page searches the datasets as you type, and its **New dataset** menu makes one of your own:
+
+| Catalog | A dataset |
+|---|---|
+| ![The catalog page: the ready-made datasets and yours](../images/dev-kit-admin-catalog.webp) | ![The page of a dataset: its products by collection](../images/dev-kit-admin-dataset.webp) |
+
 
 - **Create with AI**: the AI writes a catalog from a description, then generates its images;
 - **Import a website**: the catalog of a website you own is fetched, curated by the AI, and its images downloaded
