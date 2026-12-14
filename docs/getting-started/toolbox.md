@@ -68,7 +68,8 @@ does not cover.
 
 `Docker::run()` (and the dataset and demo shop tasks) run their commands in the `{app}-builder` Docker Compose service by default.
 Set `COLIBRI_STARTER_RUNNER=local` to run them directly in the application directory instead, for instance when Castor
-runs on a server without Docker or inside a container that already has the application runtime:
+runs on a server without Docker or inside a container that already has the application runtime (see
+[Your own Docker stack](own-docker-stack.md)):
 
 | Variable                         | Default    | Description                                                  |
 |----------------------------------|------------|--------------------------------------------------------------|
