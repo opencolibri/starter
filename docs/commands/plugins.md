@@ -96,10 +96,12 @@ list `http://` URLs. `sylius:remove sitemap` also deletes the generated files.
 
 Deliver the orders: carriers and pickup points at checkout.
 
-| Plugin        | Description                                                                                            | License |
-|---------------|--------------------------------------------------------------------------------------------------------|---------|
-| mondial_relay | Mondial Relay pickup points at checkout, a provider of the Setono Pickup Point plugin, by OpenColibri  | `MIT`   |
-| pickup_point  | Pickup point chosen at checkout, for the shipping methods of a carrier, by Setono                      | `MIT`   |
+| Plugin          | Description                                                                                            | License |
+|-----------------|--------------------------------------------------------------------------------------------------------|---------|
+| chronopost      | Chronopost relay points at checkout and shipping labels, by Studio Waaz                                | `MIT`   |
+| mondial_relay   | Mondial Relay pickup points at checkout, a provider of the Setono Pickup Point plugin, by OpenColibri  | `MIT`   |
+| pickup_point    | Pickup point chosen at checkout, for the shipping methods of a carrier, by Setono                      | `MIT`   |
+| shipping_export | Shipping gateways of the carriers, export of the shipments and their labels, by BitBag                 | `MIT`   |
 
 `pickup_point` installs `setono/sylius-pickup-point-plugin` 2.x, the one for Sylius 2, still in alpha: a shipping
 method given a pickup point provider (**Configuration > Shipping methods**, **Pickup point provider**) asks the customer
@@ -118,6 +120,23 @@ installs first when the shop lacks it: it installs `opencolibri/sylius-mondial-r
 `MONDIAL_RELAY_PRIVATE_KEY` of `.env`: set your merchant brand code and private key in `.env.local`, then choose
 **Mondial Relay** as the **Pickup point provider** of a shipping method. `sylius:remove mondial_relay` removes the
 provider from the shipping methods that used it.
+
+`shipping_export` installs `bitbag/shipping-export-plugin` 4.x, which still requires Symfony UX 2: until it allows UX 3,
+which Sylius 2.3 installs, it downgrades the Symfony UX packages of the shop to 2.x, which Sylius 2.3 also accepts. It
+adds the shipping gateways of the carriers (**Configuration > Shipping gateways**), each linked to shipping methods, and
+the export of their shipments (**Sales > Export shipments**), which books the carrier and saves the shipping label in
+`shipping_labels/`, ignored by git. It brings no carrier: a carrier plugin (`chronopost`) adds its gateway. The plugin
+ships no migration: its tables are migrated by the one generated on install. `sylius:remove shipping_export` drops the
+gateways and the exports; the labels already saved stay in `shipping_labels/`.
+
+`chronopost` installs `waaz/chronopost-plugin` 2.x, Studio Waaz's continuation for Sylius 2 of the Ikuzo plugin, and
+requires `pickup_point` and `shipping_export`, installed first when the shop lacks them. It needs the PHP `soap`
+extension, which the Docker image has, and its SOAP client `debuss-a/mtomsoapclient` 2.x does not load on PHP 8.4+: the
+4.x, which fixes it with the same API, is required next to it, aliased as 2.x. Its relay points ("Points Relais") need
+no account: choose **Chronopost** as the **Pickup point provider** of a shipping method. To print the labels, create a
+**Chronopost** shipping gateway with your contract number, password and addresses, and pick the shipping methods of each
+Chronopost product (Chrono 13, Chrono Relais...). `sylius:remove chronopost` removes the provider from the shipping
+methods that used it, and the Chronopost gateways with their exports.
 
 ### Orders and customers
 
@@ -223,6 +242,7 @@ castor sylius:remove invoicing cms
 | altcha                 | Remove ALTCHA from customer registration, by tito10047                           | `MIT`      |
 | api                    | Sylius API and its test tooling, by Sylius                                       | `MIT`      |
 | bugsnag                | Official BugSnag notifier for Symfony applications, by Bugsnag                   | `MIT`      |
+| chronopost             | Remove the Chronopost relay points and shipping gateways, by Studio Waaz         | `MIT`      |
 | cms                    | CMS plugin for Sylius applications, by Sylius                                    | `MIT`      |
 | eu_vat                 | Remove the EU VAT plugin and the VAT numbers, by FLUX-SE                         | `MIT`      |
 | gdpr                   | GDPR plugin for Sylius, by Synolia                                               | `EUPL-1.2` |
@@ -235,6 +255,7 @@ castor sylius:remove invoicing cms
 | recaptcha              | Remove Google reCAPTCHA v3 from customer registration, by karser                 | `MIT`      |
 | refund                 | Remove the refunds and their credit memos, by Sylius                             | `MIT`      |
 | seo                    | Remove the SEO plugin and its SEO contents, by Dedi                              | `MIT`      |
+| shipping_export        | Remove the shipping gateways and the shipment exports, by BitBag                 | `MIT`      |
 | sitemap                | Remove the sitemap plugin and its generated sitemaps, by Stefan Doorn            | `MIT`      |
 | stripe                 | Stripe payment gateway (Checkout, Payment Element, express checkout), by FLUX-SE | `MIT`      |
 | terms                  | Remove the Terms plugin and its terms, by Setono                                 | `MIT`      |
@@ -245,7 +266,7 @@ castor sylius:remove invoicing cms
 A migration that ran in production cannot be taken back by deleting it: commit the migrations the plugins generate
 in the `migrations/` folder of the shop, so every environment follows.
 
-- Plugins that add tables or columns without shipping migrations (`2fa`, `media`, `pickup_point`, `seo`, `terms`) generate theirs on install,
+- Plugins that add tables or columns without shipping migrations (`2fa`, `media`, `pickup_point`, `seo`, `shipping_export`, `terms`) generate theirs on install,
   with `doctrine:migrations:diff` restricted to the tables they change: it follows the installed plugin version and
   the database platform, and the schema drift of the other tables stays out of it.
 - `sylius:remove` first tells whether the plugin may have been deployed, from git: its package is in the committed
