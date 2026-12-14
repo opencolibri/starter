@@ -185,6 +185,24 @@ final class MenuTasksTest extends TestCase
         static::assertStringContainsString('namespace App\\Shared\\Admin\\Menu;', (string) file_get_contents($moved));
     }
 
+    public function testRemoveCreatesTheListenerInTheLayoutOfTheApplication(): void
+    {
+        $this->filesystem->dumpFile($this->tempDir . '/composer.json', '{"autoload": {"psr-4": {"Acme\\\\": "src/"}}}');
+        $this->filesystem->dumpFile($this->tempDir . '/src/Shared/Infrastructure/Sylius/Admin/Menu/AdminMenuListener.php', "<?php #[AsEventListener(event: 'sylius.menu.admin.main')]");
+        $listener = $this->tempDir . '/src/Shared/Infrastructure/Sylius/Admin/Menu/RemoveMenuItemsListener.php';
+        $remove = $this->getRemoveFunction(new MenuTasks('test-app', $this->tempDir));
+
+        $remove(['sales/orders']);
+
+        static::assertFileDoesNotExist($this->listenerFilePath());
+        static::assertSame(['sales/orders'], (new PhpFile($listener))->findClassConstant('REMOVED_MENU_ITEMS'));
+        static::assertStringContainsString('namespace Acme\\Shared\\Infrastructure\\Sylius\\Admin\\Menu;', (string) file_get_contents($listener));
+
+        $remove(['sales/orders'], false, true);
+
+        static::assertFileDoesNotExist($listener);
+    }
+
     public function testRemoveWithReplaceOverwritesExistingItems(): void
     {
         $this->createListenerFile(['catalog/products']);

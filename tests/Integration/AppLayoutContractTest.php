@@ -55,4 +55,24 @@ final class AppLayoutContractTest extends TestCase
 
         static::assertSame([], $violations, 'Reach the entities of the application through their Sylius interface or the sylius.model.<name>.class parameter.');
     }
+
+    /**
+     * A class a package generates into the application goes where the application keeps its kind of code, in the
+     * namespace of its PSR-4 autoload (Core\Util\AdminMenu, AppClass::namespaceOf()): its code never hard-codes an
+     * App\ namespace.
+     */
+    public function testPackagesGenerateNoClassInAFixedNamespace(): void
+    {
+        $root = \dirname(__DIR__, 2);
+        $violations = [];
+
+        foreach ((new Finder())->files()->in($root . '/src/*/src')->name('*.php') as $file) {
+            // The namespace of the package class itself starts its line; a generated one is indented in a heredoc.
+            if (preg_match_all('/^[ \t]+namespace (App(?:\\\\\w+)*);/m', $file->getContents(), $matches)) {
+                $violations[] = \sprintf('%s in %s', implode(', ', $matches[1]), substr($file->getPathname(), \strlen($root) + 1));
+            }
+        }
+
+        static::assertSame([], $violations, 'Place a generated class with Core\\Util\\AdminMenu or AppClass::find(), and give it the namespace of AppClass::namespaceOf().');
+    }
 }
