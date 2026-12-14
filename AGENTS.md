@@ -213,7 +213,9 @@ rolled back on every platform (a `down()` written for MySQL only), pass `rollbac
 The shop's `src/` may be reorganized (by domain): code a package ships or generates into the application reaches its
 entities through their Sylius interface or the `sylius.model.<name>.class` parameter, never `App\Entity\…` (checked
 by `tests/Integration/AppLayoutContractTest.php`), and finds the classes it changes with `Core\Util\Entity` (by the
-Sylius model they extend) or `Core\Util\AppClass`, never by a fixed path. See `docs/contributing/monorepo.md`.
+Sylius model they extend) or `Core\Util\AppClass`, never by a fixed path. A class it generates goes where the
+application keeps that kind of code (`Core\Util\AdminMenu` for admin menu listeners), in the namespace of
+`AppClass::namespaceOf()` (the app's PSR-4 autoload), never in a hard-coded `App\` namespace. See `docs/contributing/monorepo.md`.
 
 ## Dev-kit
 

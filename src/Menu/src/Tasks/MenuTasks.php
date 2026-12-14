@@ -9,6 +9,7 @@ use Castor\Attribute\AsRawTokens;
 use Castor\Attribute\AsTask;
 use OpenColibri\Starter\Core\App;
 use OpenColibri\Starter\Core\PhpFile;
+use OpenColibri\Starter\Core\Util\AdminMenu;
 use OpenColibri\Starter\Core\Util\AppClass;
 
 use function Castor\fs;
@@ -16,9 +17,6 @@ use function Castor\io;
 
 final class MenuTasks
 {
-    /** Where the listener is created: once it exists, it is found wherever the developer moved it under src/. */
-    private const string LISTENER_FILE = 'src/Menu/Admin/RemoveMenuItemsListener.php';
-
     public function __construct(
         private readonly string $name,
         private readonly string $directory,
@@ -147,7 +145,7 @@ final class MenuTasks
 
         $path = $this->listenerPath($app);
 
-        fs()->dumpFile($app->directory() . '/' . $path, $this->buildListener($items, AppClass::namespaceOf($path)));
+        fs()->dumpFile($app->directory() . '/' . $path, $this->buildListener($items, AppClass::namespaceOf($app, $path)));
 
         io()->success($successMessage);
     }
@@ -157,9 +155,13 @@ final class MenuTasks
         return $app->directory() . '/' . $this->listenerPath($app);
     }
 
+    /**
+     * Where the listener is: once it exists, it is found wherever the developer moved it under src/; else it is
+     * created next to the admin menu listeners of the application.
+     */
     private function listenerPath(App $app): string
     {
-        return AppClass::find($app, 'RemoveMenuItemsListener') ?? self::LISTENER_FILE;
+        return AdminMenu::listenerPath($app, 'RemoveMenuItemsListener');
     }
 
     /**

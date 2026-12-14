@@ -73,6 +73,10 @@ classes live.
   class the packages do not ship themselves.
 - Find the entity an installer changes with `Core\Util\Entity::extending()`, and a class a task generated and the
   developer may have moved with `Core\Util\AppClass::find()` (by its short name) or `AppClass::containing()`.
+- Create a class where the application keeps its kind of code, never at a fixed path: an admin menu listener goes to
+  `Core\Util\AdminMenu::listenerPath()` (where it already is, else next to the admin menu listeners of the
+  application, else `src/Menu/Admin/`), and takes the namespace of `AppClass::namespaceOf()`, read from the PSR-4
+  autoload of the application. `AppLayoutContractTest` fails on a generated class with a hard-coded `App\` namespace.
 - Never write into a file of the application you did not create: give a generated class a name of its own
   (`MediaLibraryMenuListener`, not `AdminMenuListener`).
 
