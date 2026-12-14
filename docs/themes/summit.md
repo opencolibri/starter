@@ -93,9 +93,8 @@ castor sylius:dataset:load outdoor
 ```
 
 No AI call is made: `products.yaml` points at the photographs of the dataset `media/`. The shop menu then lists the
-six categories; `castor sylius:dataset:unload` removes the catalog. Loading keeps the products already in
-the channel and gives the gear creation dates in the past, so on a store loaded with the default fixtures the latest
-products may still show clothing: run `castor app:db:fixtures app` first to start from a store without products.
+six categories; `castor sylius:dataset:unload` removes the catalog. Loading replaces the whole store:
+add `--channel=WEB_STORE` to only replace the catalog of the default channel (see [Load a dataset](../datasets/index.md#load-a-dataset)).
 
 Install it with:
 
