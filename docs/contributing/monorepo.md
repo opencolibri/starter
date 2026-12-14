@@ -77,6 +77,10 @@ classes live.
   `Core\Util\AdminMenu::listenerPath()` (where it already is, else next to the admin menu listeners of the
   application, else `src/Menu/Admin/`), and takes the namespace of `AppClass::namespaceOf()`, read from the PSR-4
   autoload of the application. `AppLayoutContractTest` fails on a generated class with a hard-coded `App\` namespace.
+- Ship a console command in `resources/…/src/Command/`, in the `App\Command` namespace, and copy it with
+  `Core\Util\ConsoleCommand::installShipped()` (`install()` for one): it goes where it already is, else next to the
+  console commands of the application, else `src/Command/`, in the namespace of that place. Leave it out of the files
+  you copy as they are (`ConsoleCommand::isShipped()`).
 - Never write into a file of the application you did not create: give a generated class a name of its own
   (`MediaLibraryMenuListener`, not `AdminMenuListener`).
 

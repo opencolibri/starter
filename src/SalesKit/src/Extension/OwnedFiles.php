@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OpenColibri\Starter\SalesKit\Extension;
 
 use OpenColibri\Starter\Core\App;
+use OpenColibri\Starter\Core\Util\ConsoleCommand;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Finder\Finder;
 
@@ -27,6 +28,11 @@ final class OwnedFiles
         $changed = false;
 
         foreach ((new Finder())->files()->in(self::resourcesDir($name)) as $file) {
+            // Its console commands go where the application keeps its own.
+            if (ConsoleCommand::isShipped($file->getRelativePathname())) {
+                continue;
+            }
+
             $target = $app->directory() . '/' . $file->getRelativePathname();
 
             if (!is_file($target) || file_get_contents($target) !== $file->getContents()) {
@@ -35,6 +41,6 @@ final class OwnedFiles
             }
         }
 
-        return $changed;
+        return ConsoleCommand::installShipped($app, self::resourcesDir($name)) || $changed;
     }
 }
