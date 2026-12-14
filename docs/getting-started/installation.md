@@ -86,3 +86,5 @@ castor docker:service:install sylius
 `opencolibri/starter` brings every package. To pick only what you need, require `opencolibri/starter-core` and
 the [task packages](packages.md) you want, e.g.
 `castor composer require opencolibri/starter-core opencolibri/starter-themes opencolibri/starter-plugins "@dev"`.
+
+A project with its own Docker stack keeps it: see [Your own Docker stack](own-docker-stack.md).
