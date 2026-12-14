@@ -135,7 +135,7 @@ Measured on the local Docker stack:
 |-------------------------|------------------------------------------|------------------------------------------|
 | Header layout           | `sylius:theme:header`                    | about 10 s: hook configuration and a cache clear, no asset build |
 | Name, locales, currencies | `dev-kit:channel`                      | about 10 s                               |
-| Dataset                 | `sylius:dataset:load`                    | about 15 s, the shop stays up            |
+| Dataset                 | `sylius:dataset:load --channel=WEB_STORE` | about 15 s, the shop stays up            |
 | Theme                   | `sylius:theme:setup`                     | 10 to 20 s, the storefront answers 500 errors for about 9 s while the assets build |
 | Plugins                 | `sylius:plugin:add`, `sylius:plugin:remove` | 20 s to 3 min: Composer, configuration, migrations, assets |
 

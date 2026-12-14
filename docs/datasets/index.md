@@ -18,24 +18,35 @@ downloads nothing.
 
 ## Load a dataset
 
+A dataset loads in one of two ways:
+
 ```bash
-castor sylius:dataset:list            # the datasets, with their number of products and images
-castor sylius:dataset:load cellar     # load it into the default channel
-castor sylius:dataset:unload          # remove it
+castor sylius:dataset:list                          # the datasets, with their number of products and images
+castor sylius:dataset:load cellar                   # a whole new store: replaces the Sylius fixtures
+castor sylius:dataset:load cellar --channel=CELLAR  # one channel: the rest of the shop is kept
+castor sylius:dataset:unload [--channel=CELLAR]     # remove it
 ```
 
-`sylius:dataset:load` puts the catalog into the default channel (`WEB_STORE`, created by the `app` fixture suite):
-taxons under a root taxon used as the channel menu, products with their image, prices (a few of them on promo). Loading
-another dataset replaces it, and the rest of the channel (its orders, its admins, the products you created) is kept.
-`--limit` caps the number of products.
+- **A whole new store** (without `--channel`): the store holds the dataset and nothing else. The `app` fixture suite
+  purges the database and sets the shop up (locales, currencies, the default channel `WEB_STORE`, taxes, payment and
+  shipping methods, an admin and a customer), then the catalog goes into `WEB_STORE`. Orders, customers, products and
+  channel settings are deleted: the task asks first, `--yes` skips the question.
+- **One channel** (`--channel=<code>`): only the catalog of that channel is replaced, the rest of the shop (its orders,
+  its admins, the products you created, the other channels) is kept. With `--channel=WEB_STORE`, the catalog goes into
+  the default channel, kept as it is. Any other code gets a channel of its own, created on load (on
+  `<channel>.<domain>`, or `--hostname`) and removed by `sylius:dataset:unload --channel=<code>`. The shop needs its
+  base data (locales, `EUR`, a tax category `other`): load a whole new store first, or the `app` suite.
 
-Start from a store without products with `castor app:db:fixtures app` first: the default fixtures add clothing to the
-channel.
+Loading the same channel again replaces its catalog. `--limit` caps the number of products. The
+[dev-kit](../dev-kit/index.md) and the [demo shops](../sales-kit/shops.md) load one channel. A demo shop is the channel
+of its slug (`cellar` is `CELLAR`): load and remove it with `sylius:shop:*`, which also handle its customer and admin,
+rather than with `--channel`.
 
-Under the hood, the task writes the fixtures of the catalog into the app (`config/sylius/fixtures/import/catalog/`),
-mirrors the images of the dataset into `var/import/catalog/media/` (the containers loading the fixtures only mount the
-app directory), points the `import` fixture suite at them, removes the catalog loaded before
-(`sylius:import:channel:reset`, a command of the app) and loads the suite.
+Under the hood, the task writes the fixtures of the catalog into the app (`config/sylius/fixtures/import/<key>/`, the key
+being `catalog` for the default channel and the lowercased code of any other), mirrors the images of the dataset into
+`var/import/<key>/media/` (the containers loading the fixtures only mount the app directory), points the `import`
+fixture suite at them, then loads the `app` suite (whole new store) or removes the catalog loaded before
+(`sylius:import:channel:reset`, a command of the app), and loads the `import` suite.
 
 ## The format
 

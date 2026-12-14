@@ -78,7 +78,9 @@ $loader->load($target);
 ```
 
 A target other than the default channel gets a channel of its own, created on load and removed on reset
-(`$loader->unload($target)`).
+(`$loader->unload($target)`). `CatalogTarget::forChannel('CELLAR', 'Cellar', 'cellar.app.test')` builds the target of
+`sylius:dataset:load --channel=CELLAR`, and `$loader->load(CatalogTarget::defaultChannel('Cellar'), purge: true)` replaces
+the whole store, like `sylius:dataset:load` without `--channel`.
 
 ## Progress of the long steps
 
