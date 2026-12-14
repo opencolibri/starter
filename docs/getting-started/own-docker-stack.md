@@ -88,8 +88,10 @@ In `local` mode, the migrations run without `--all-or-nothing`, which Doctrine r
 ## What to know
 
 - **Your `src/` layout.** The plugin installers change the entities wherever your `src/` keeps them: they find them by
-  the Sylius model they extend.
-- **The dev-kit** (`dev-kit:*`) expects the shop the starter fixtures create (its `WEB_STORE` channel) and writes in
-  `src/Command/`: keep it out of a project with its own fixtures.
+  the Sylius model they extend. The classes the tasks generate (admin menu listeners, the console command of the
+  dev-kit) go next to yours, in the namespace of your `composer.json` autoload.
+- **The dev-kit** (`dev-kit:*`) works from the command line: name your channel with `shop.channel` in `starter.yaml`
+  when the shop has several, and leave `dataset` out, as the datasets load into the `WEB_STORE` channel of the starter
+  fixtures (see [Which channel](../dev-kit/index.md#which-channel)). Its admin is not installed on your stack.
 - **Dataset builder.** `starter-dataset-builder` needs the `fileinfo` PHP extension, which the Castor static binary
   lacks: run Castor from its [phar](https://castor.jolicode.com/installation/) to build datasets.
