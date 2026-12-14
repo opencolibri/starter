@@ -105,6 +105,21 @@ plugins: [refund, altcha]    # the plugins of `castor sylius:plugin:add`
 Leave a setting out to leave it as it is: the dev-kit manages only what the manifest lists. An empty `plugins: []`
 does manage the plugins, and removes them all.
 
+### Which channel
+
+The dev-kit shapes one channel: `WEB_STORE`, the channel of the starter fixtures, or else the only channel of the
+shop. A shop with several channels and no `WEB_STORE` names the one to shape:
+
+```yaml
+shop:
+  name: 'Maison Roastery'
+  channel: MAISON
+```
+
+The datasets load into `WEB_STORE` only: with another channel, `dev-kit:apply` refuses a `dataset` (but `sylius`,
+the Sylius demo data), as `sylius:dataset:load` would make a demo channel of it, with a hostname of its own, removed
+with its catalog.
+
 ## In the terminal
 
 `castor dev-kit:tui` edits `starter.yaml` without the admin: no service, no castor-api. It takes the whole terminal:
@@ -165,7 +180,7 @@ locks them while a checked plugin requires them, and the TUI refuses to uncheck 
 ## What the dev-kit reads
 
 `castor dev-kit:status` (`--format=json`) reads the instance itself: the theme and its header from the theme hooks,
-the name, locales and currencies of the default channel (`WEB_STORE`) from the database. What Sylius does not store, the
+the name, locales and currencies of the channel (see [Which channel](#which-channel)) from the database. What Sylius does not store, the
 dev-kit records in `var/dev-kit/state.json` of the app:
 
 - the loaded dataset, once the dev-kit loads one;
@@ -182,6 +197,10 @@ dev-kit records in `var/dev-kit/state.json` of the app:
   plan warns about it.
 - A currency added without an exchange rate shows the prices of the base currency, unconverted. Add the rates in the
   Sylius admin.
-- The channel is read and changed by `sylius:dev-kit:channel`, a console command the dev-kit copies into the app
-  (`src/Command/DevKitChannelCommand.php`, refreshed before each use: do not change it). It goes through the Sylius
-  repositories, so it works on MySQL as well as PostgreSQL.
+- The channel is read and changed by `sylius:dev-kit:channel`, a console command the dev-kit copies into the app,
+  next to its own console commands (`src/Command/DevKitChannelCommand.php` in Sylius-Standard), in the namespace of its
+  `composer.json` autoload, and refreshes before each use: do not change it. It goes through the Sylius repositories,
+  so it works on MySQL, MariaDB and PostgreSQL.
+- On a [Docker stack of your own](../getting-started/own-docker-stack.md), the dev-kit works from the command line
+  (`dev-kit:apply`, `dev-kit:tui`): its admin is a service of the stack castor-php/docker generates, which
+  `dev-kit:init` does not install there.
