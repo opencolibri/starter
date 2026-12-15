@@ -121,13 +121,12 @@ installs first when the shop lacks it: it installs `opencolibri/sylius-mondial-r
 **Mondial Relay** as the **Pickup point provider** of a shipping method. `sylius:remove mondial_relay` removes the
 provider from the shipping methods that used it.
 
-`shipping_export` installs `bitbag/shipping-export-plugin` 4.x, which still requires Symfony UX 2: until it allows UX 3,
-which Sylius 2.3 installs, it downgrades the Symfony UX packages of the shop to 2.x, which Sylius 2.3 also accepts. It
-adds the shipping gateways of the carriers (**Configuration > Shipping gateways**), each linked to shipping methods, and
-the export of their shipments (**Sales > Export shipments**), which books the carrier and saves the shipping label in
-`shipping_labels/`, ignored by git. It brings no carrier: a carrier plugin (`chronopost`) adds its gateway. The plugin
-ships no migration: its tables are migrated by the one generated on install. `sylius:remove shipping_export` drops the
-gateways and the exports; the labels already saved stay in `shipping_labels/`.
+`shipping_export` installs `bitbag/shipping-export-plugin` 4.x: it adds the shipping gateways of the carriers
+(**Configuration > Shipping gateways**), each linked to shipping methods, and the export of their shipments (**Sales >
+Export shipments**), which books the carrier and saves the shipping label in `shipping_labels/`, ignored by git. It
+brings no carrier: a carrier plugin (`chronopost`) adds its gateway. The plugin ships no migration: its tables are
+migrated by the one generated on install. `sylius:remove shipping_export` drops the gateways and the exports; the labels
+already saved stay in `shipping_labels/`.
 
 `chronopost` installs `waaz/chronopost-plugin` 2.x, Studio Waaz's continuation for Sylius 2 of the Ikuzo plugin, and
 requires `pickup_point` and `shipping_export`, installed first when the shop lacks them. It needs the PHP `soap`
