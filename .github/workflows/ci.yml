@@ -29,8 +29,9 @@ env:
     ANSICON: 1
     # Composer and Symfony Flex call the GitHub API, also in the builder container (Castor passes this variable
     # through): unauthenticated, the runners share 60 requests/hour per IP. The workflow token belongs to the
-    # repository, not to a person, and expires with the job.
-    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.GITHUB_TOKEN }}"}}'
+    # repository, not to a person, and expires with the job. Given as HTTP basic credentials: the Composer 2.9 of the
+    # builder image rejects a "github-oauth" token containing "-", which the workflow tokens now do.
+    COMPOSER_AUTH: '{"http-basic": {"github.com": {"username": "x-access-token", "password": "${{ secrets.GITHUB_TOKEN }}"}}}'
 
 jobs:
     monorepo:
