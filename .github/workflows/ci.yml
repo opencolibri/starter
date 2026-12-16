@@ -27,6 +27,10 @@ permissions:
 
 env:
     ANSICON: 1
+    # Composer and Symfony Flex call the GitHub API, also in the builder container (Castor passes this variable
+    # through): unauthenticated, the runners share 60 requests/hour per IP. The workflow token belongs to the
+    # repository, not to a person, and expires with the job.
+    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.GITHUB_TOKEN }}"}}'
 
 jobs:
     monorepo:
