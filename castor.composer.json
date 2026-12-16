@@ -24,7 +24,18 @@
                 "PKSA-mb68-27bd-wyzv": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
                 "PKSA-g3m4-qj64-dvzh": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
                 "PKSA-k2g9-z9qx-r1jw": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
-                "PKSA-y31j-3k1p-67dc": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version."
+                "PKSA-y31j-3k1p-67dc": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
+                "PKSA-ctwb-y6hc-7wgd": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
+                "PKSA-r5j2-r8b1-m6th": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
+                "PKSA-rhgs-86hp-sz4r": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
+                "PKSA-j9sp-x4by-hjy6": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
+                "PKSA-428t-3k6g-gmk3": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
+                "PKSA-6h8z-6mdn-6wr1": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
+                "PKSA-nw4v-v4r7-yxgp": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
+                "PKSA-qg5w-yf31-gqkq": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
+                "PKSA-mv68-gpq7-czmj": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
+                "PKSA-hh2m-gdg4-k29h": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version.",
+                "PKSA-znf7-8bhk-n18b": "symfony/http-client is pinned to the version bundled with Castor 1.9.1 (v8.1.10); remove once Castor bundles a fixed version."
             }
         }
     }
