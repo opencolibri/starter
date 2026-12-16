@@ -96,6 +96,10 @@ $tasks = [
         'src/Plugins/src/Remover/TermsRemover.php',
         'src/Plugins/resources/terms/',
     ]),
+    $plugin('Setono Tier Pricing Plugin', 'castor sylius:add tier_pricing && castor sylius:remove tier_pricing', [
+        'src/Plugins/src/Installer/TierPricingInstaller.php',
+        'src/Plugins/src/Remover/TierPricingRemover.php',
+    ]),
     $plugin('Sylius Wishlist Plugin', 'castor sylius:add wishlist && castor sylius:remove wishlist', [
         'src/Plugins/src/Installer/WishlistInstaller.php',
         'src/Plugins/src/Remover/WishlistRemover.php',

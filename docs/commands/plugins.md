@@ -66,7 +66,7 @@ Protect the accounts and the forms, and handle personal data.
 
 ### Catalog and content
 
-Pages, media, SEO and product bundles around the catalog.
+Pages, media, SEO, product bundles and quantity discounts around the catalog.
 
 | Plugin         | Description                                                           | License |
 |----------------|-----------------------------------------------------------------------|---------|
@@ -75,6 +75,7 @@ Pages, media, SEO and product bundles around the catalog.
 | product_bundle | Product bundle for Sylius, by Sylius                                  | `MIT`   |
 | seo            | SEO metadata, OpenGraph, noindex rules and rich snippets, by Dedi     | `MIT`   |
 | sitemap        | XML sitemap of the products, taxons and static pages, by Stefan Doorn | `MIT`   |
+| tier_pricing   | Quantity discounts per product, for every customer (B2C), by Setono   | `MIT`   |
 
 `seo` installs `dedi/sylius-seo-plugin`: metadata and OpenGraph for the channels, products, taxons and any shop URL
 (**Marketing > SEO**), noindex rules, canonical and hreflang links, breadcrumb and product rich snippets, and Google
@@ -83,6 +84,14 @@ and `Channel` entities (the product and taxon descriptions and the first product
 migrates its tables and columns, and overrides the shop layout
 (`templates/bundles/SyliusShopBundle/shared/layout/base.html.twig`) for the SEO title: pages keep their own title when
 no SEO content gives one.
+
+`tier_pricing` installs `setono/sylius-tier-pricing-plugin` 2.x, the one for Sylius 2, still in alpha: a **Price
+tiers** section on the admin product form, where each tier gives a percentage off from a quantity of the product in the
+cart, optionally for one channel or one variant. The discount shows in the cart and the checkout, per unit, as a
+promotion adjustment computed before taxes and shipping; the product page shows no tier. It is the B2C need, the same
+tiers for every customer: tier prices per customer group or organization (B2B) are left to Sylius Plus. It wires its
+interface and trait onto the `Product` entity, and the plugin ships no migration: its table is migrated by the one
+generated on install.
 
 `sitemap` installs `stefandoorn/sitemap-plugin`: `/sitemap.xml` redirects to `/sitemap_index.xml`, which links one
 sitemap per provider (products and taxons with their hreflang alternates and images, the homepage and the contact
@@ -259,6 +268,7 @@ castor sylius:remove invoicing cms
 | sitemap                | Remove the sitemap plugin and its generated sitemaps, by Stefan Doorn            | `MIT`      |
 | stripe                 | Stripe payment gateway (Checkout, Payment Element, express checkout), by FLUX-SE | `MIT`      |
 | terms                  | Remove the Terms plugin and its terms, by Setono                                 | `MIT`      |
+| tier_pricing           | Remove the Tier Pricing plugin and the price tiers, by Setono                    | `MIT`      |
 | wishlist               | Wishlist plugin for Sylius, by Sylius                                            | `MIT`      |
 
 ## Plugin migrations
@@ -266,7 +276,7 @@ castor sylius:remove invoicing cms
 A migration that ran in production cannot be taken back by deleting it: commit the migrations the plugins generate
 in the `migrations/` folder of the shop, so every environment follows.
 
-- Plugins that add tables or columns without shipping migrations (`2fa`, `media`, `pickup_point`, `seo`, `shipping_export`, `terms`) generate theirs on install,
+- Plugins that add tables or columns without shipping migrations (`2fa`, `media`, `pickup_point`, `seo`, `shipping_export`, `terms`, `tier_pricing`) generate theirs on install,
   with `doctrine:migrations:diff` restricted to the tables they change: it follows the installed plugin version and
   the database platform, and the schema drift of the other tables stays out of it.
 - `sylius:remove` first tells whether the plugin may have been deployed, from git: its package is in the committed
