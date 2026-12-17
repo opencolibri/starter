@@ -52,11 +52,11 @@ UI. The theme and dataset thumbnails come from `opencolibri/starter-themes` and 
 
 ## Install it in an instance
 
-An instance is a Symfony app (AssetMapper, Tailwind) next to a sales kit stack. `sylius/shadcn-admin-ui` has no
-release yet: allow its development version next to the package.
+An instance is a Symfony app (AssetMapper, Tailwind) next to a sales kit stack, on Sylius Stack 0.16 or later (the
+pages extend the `@SyliusAdminUi/layout.html.twig` admin layout).
 
 ```bash
-composer require opencolibri/starter-sales-kit-bundle:^0.1@dev sylius/shadcn-admin-ui:^0.15
+composer require opencolibri/starter-sales-kit-bundle:^0.1@dev
 ```
 
 Flex enables the bundles. Then:
