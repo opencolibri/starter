@@ -74,6 +74,16 @@ $tasks = [
     $plugin('Sylius Product Bundle Plugin', 'castor sylius:add product_bundle', [
         'src/Plugins/src/Installer/ProductBundleInstaller.php',
     ]),
+    $plugin('bitExpert Minimum Order Value Plugin', 'castor sylius:add minimum_order_value && castor sylius:remove minimum_order_value', [
+        'src/Plugins/src/Installer/MinimumOrderValueInstaller.php',
+        'src/Plugins/src/Remover/MinimumOrderValueRemover.php',
+        'src/Plugins/resources/minimum_order_value/',
+    ]),
+    $plugin('bitExpert Product Document Plugin', 'castor sylius:add product_document && castor sylius:remove product_document', [
+        'src/Plugins/src/Installer/ProductDocumentInstaller.php',
+        'src/Plugins/src/Remover/ProductDocumentRemover.php',
+        'src/Plugins/resources/product_document/',
+    ]),
     $plugin('Setono Pickup Point Plugin', 'castor sylius:add pickup_point && castor sylius:remove pickup_point', [
         'src/Plugins/src/Installer/PickupPointInstaller.php',
         'src/Plugins/src/Remover/PickupPointRemover.php',

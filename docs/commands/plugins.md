@@ -68,14 +68,26 @@ Protect the accounts and the forms, and handle personal data.
 
 Pages, media, SEO, product bundles and quantity discounts around the catalog.
 
-| Plugin         | Description                                                           | License |
-|----------------|-----------------------------------------------------------------------|---------|
-| cms            | CMS plugin for Sylius applications, by Sylius                         | `MIT`   |
-| media          | Media management bundle for Symfony applications, by JoliCode         | `MIT`   |
-| product_bundle | Product bundle for Sylius, by Sylius                                  | `MIT`   |
-| seo            | SEO metadata, OpenGraph, noindex rules and rich snippets, by Dedi     | `MIT`   |
-| sitemap        | XML sitemap of the products, taxons and static pages, by Stefan Doorn | `MIT`   |
-| tier_pricing   | Quantity discounts per product, for every customer (B2C), by Setono   | `MIT`   |
+| Plugin           | Description                                                                             | License |
+|------------------|-----------------------------------------------------------------------------------------|---------|
+| cms              | CMS plugin for Sylius applications, by Sylius                                           | `MIT`   |
+| media            | Media management bundle for Symfony applications, by JoliCode                           | `MIT`   |
+| product_bundle   | Product bundle for Sylius, by Sylius                                                    | `MIT`   |
+| product_document | Documents (PDF, images...) attached to the products, by type, to download, by bitExpert | `MIT`   |
+| seo              | SEO metadata, OpenGraph, noindex rules and rich snippets, by Dedi                       | `MIT`   |
+| sitemap          | XML sitemap of the products, taxons and static pages, by Stefan Doorn                   | `MIT`   |
+| tier_pricing     | Quantity discounts per product, for every customer (B2C), by Setono                     | `MIT`   |
+
+`product_document` installs `bitexpert/sylius-product-document-plugin`: document types (datasheet, manual...) with
+translated names and positions (**Catalog > Document types**), a **Documents** section on the admin product form to
+attach files to a product by type, and their download links on the product page, for every visitor or for logged-in
+customers only. It wires its interface and trait onto the `Product` entity, whose constructor initializes the documents.
+The product page links to a download route, which serves a document restricted to customers only to a logged-in one,
+but the files are uploaded in `public/media/documents`, under random names: whoever learns the path of a file can
+download it without logging in. Its admin routes are prefixed with `/admin`, whatever the admin
+path of the shop. The migrations the plugin ships are written for MySQL and never run: its tables are migrated by the
+one generated on install. `sylius:remove product_document` drops the document types and the documents, and keeps the
+uploaded files (`public/media/documents`).
 
 `seo` installs `dedi/sylius-seo-plugin`: metadata and OpenGraph for the channels, products, taxons and any shop URL
 (**Marketing > SEO**), noindex rules, canonical and hreflang links, breadcrumb and product rich snippets, and Google
@@ -155,9 +167,19 @@ What happens after the checkout, and what customers keep.
 | eu_vat                 | EU VAT number on addresses, checked with VIES, and the reverse charge rule, by FLUX-SE  | `MIT`      |
 | invoicing              | Invoicing plugin for Sylius, by Sylius                                                  | `MIT`      |
 | live_one_page_checkout | Checkout on a single page, updated live, enabled per channel, by Sylius                 | `BUSL-1.1` |
+| minimum_order_value    | Minimum order value per channel, required to complete the checkout, by bitExpert        | `MIT`      |
 | refund                 | Basic refunds functionality for Sylius, by Sylius                                       | `MIT`      |
 | terms                  | Terms checkboxes on checkout, registration and contact, and a page per terms, by Setono | `MIT`      |
 | wishlist               | Wishlist plugin for Sylius, by Sylius                                                   | `MIT`      |
+
+`minimum_order_value` installs `bitexpert/sylius-minimum-order-value`, from its main branch (`dev-master`) since it
+has no release so far: a **Minimum order value** field on the admin channel form (**Configuration > Channels**). An
+order whose items total (the products, without shipping and order discounts) is below it cannot be completed: the cart
+and the side cart show how much is missing, and the checkout refuses to complete it. It wires its interface and trait
+onto the `Channel` entity; the plugin ships no migration: its column is migrated by the one generated on install. A
+channel without a value has no minimum. To compute it another way, alias
+`BitExpert\SyliusMinimumOrderValuePlugin\Checker\MinimumOrderValueCheckerInterface` to your own checker.
+`sylius:remove minimum_order_value` drops the minimum of the channels.
 
 `refund` installs `sylius/refund-plugin`, which Sylius-Standard already requires: refunds and their credit memos (PDF)
 from the admin order page. Its contrib recipe imports its config and routes; its admin assets are imported in the admin
@@ -256,11 +278,13 @@ castor sylius:remove invoicing cms
 | gdpr                   | GDPR plugin for Sylius, by Synolia                                               | `EUPL-1.2` |
 | invoicing              | Invoicing plugin for Sylius, by Sylius                                           | `MIT`      |
 | live_one_page_checkout | Remove the one page checkout, back to the checkout steps, by Sylius              | `BUSL-1.1` |
+| minimum_order_value    | Remove the minimum order value of the channels, by bitExpert                     | `MIT`      |
 | mollie                 | Mollie payment gateway (cards, iDEAL, Bancontact, Klarna...), by Sylius          | `MIT`      |
 | mondial_relay          | Remove the Mondial Relay pickup points, by OpenColibri                           | `MIT`      |
 | paypal                 | PayPal payment gateway (PayPal Commerce Platform), by Sylius                     | `MIT`      |
 | pickup_point           | Remove the Pickup Point plugin and the chosen pickup points, by Setono           | `MIT`      |
 | product_bundle         | Remove the product bundles, by Sylius                                            | `MIT`      |
+| product_document       | Remove the product documents and their types, by bitExpert                       | `MIT`      |
 | recaptcha              | Remove Google reCAPTCHA v3 from customer registration, by karser                 | `MIT`      |
 | refund                 | Remove the refunds and their credit memos, by Sylius                             | `MIT`      |
 | seo                    | Remove the SEO plugin and its SEO contents, by Dedi                              | `MIT`      |
@@ -276,7 +300,7 @@ castor sylius:remove invoicing cms
 A migration that ran in production cannot be taken back by deleting it: commit the migrations the plugins generate
 in the `migrations/` folder of the shop, so every environment follows.
 
-- Plugins that add tables or columns without shipping migrations (`2fa`, `media`, `pickup_point`, `seo`, `shipping_export`, `terms`, `tier_pricing`) generate theirs on install,
+- Plugins that add tables or columns without shipping migrations (`2fa`, `media`, `minimum_order_value`, `pickup_point`, `product_document`, `seo`, `shipping_export`, `terms`, `tier_pricing`) generate theirs on install,
   with `doctrine:migrations:diff` restricted to the tables they change: it follows the installed plugin version and
   the database platform, and the schema drift of the other tables stays out of it.
 - `sylius:remove` first tells whether the plugin may have been deployed, from git: its package is in the committed
