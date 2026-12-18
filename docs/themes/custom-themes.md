@@ -9,7 +9,7 @@ The [theme list](index.md) is not closed: you can add your own themes to `sylius
 `castor.php` (or from any file it `import()`s). Once registered, your theme is offered in the interactive prompt of the
 command **and** is callable by name on the command line, exactly like a built-in one.
 
-Plugins work the same way, see [Your own plugins](../commands/custom-plugins.md).
+Plugins work the same way, see [Your own plugins](../plugins/custom-plugins.md).
 
 ## Available attributes
 
@@ -63,7 +63,7 @@ final class AcmeThemeRemover
 }
 ```
 
-A function works too, with the attribute on it, like the [plugin example](../commands/custom-plugins.md#as-a-function).
+A function works too, with the attribute on it, like the [plugin example](../plugins/custom-plugins.md#as-a-function).
 
 ```bash
 castor sylius:theme:setup acme

@@ -52,7 +52,7 @@ The agent spends its tokens on what is specific to your project, and the repetit
 
 The built-in plugins and themes are only a starting point. Register your own with a PHP attribute in your
 `castor.php` and they show up in the same commands, interactive prompts included. See
-[Your own plugins](commands/custom-plugins.md), [Your own themes](themes/custom-themes.md) and
+[Your own plugins](plugins/custom-plugins.md), [Your own themes](themes/custom-themes.md) and
 [Your own tasks](commands/custom-tasks.md).
 
 ## Themes
@@ -117,8 +117,10 @@ See [Dev-kit](dev-kit/index.md) to start.
 
 - [Installation](getting-started/installation.md): start a new project, or add Colibri Starter to an existing one.
 - [Packages](getting-started/packages.md): what each `opencolibri/starter-*` package brings.
-- Commands: [plugins](commands/plugins.md), [themes](commands/themes.md), [Admin menu](commands/admin-menu.md),
-  [Upsun](commands/upsun.md), and your own [plugins](commands/custom-plugins.md) and [tasks](commands/custom-tasks.md).
+- [Plugins](plugins/index.md): add or remove Sylius plugins by category (payment, security, catalog, shipping, orders,
+  developer tools), and [your own](plugins/custom-plugins.md).
+- Commands: [themes](commands/themes.md), [Admin menu](commands/admin-menu.md), [Upsun](commands/upsun.md), and your
+  own [tasks](commands/custom-tasks.md).
 - [App and helpers](getting-started/toolbox.md): the toolbox of your own plugins, themes and tasks.
 - [Themes](themes/index.md): every storefront theme, by category, with its screenshots, and [your own](themes/custom-themes.md).
 - [Datasets](datasets/index.md): load a ready-made catalog, or build one with AI from a description or an existing website.

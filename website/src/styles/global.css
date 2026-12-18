@@ -278,6 +278,9 @@ nav {
 .found .lead b { color: #fff; font-weight: 600; }
 .found .lead a { color: var(--cyan-ink); text-underline-offset: 3px; }
 .found .lead a:hover { color: #fff; }
+.found .feats a { text-decoration: none; }
+.found .feats a code { color: var(--cyan-ink); box-shadow: inset 0 -1px 0 var(--cyan-ink); transition: background .15s, color .15s; }
+.found .feats a:hover code, .found .feats a:focus-visible code { background: var(--cyan-ink); color: #0b2a2e; }
 .found code { font-family: var(--mono); font-size: .8em; background: var(--code-bg); padding: .1em .5em; border-radius: 5px; color: var(--code-ink); white-space: nowrap; }
 .feats { list-style: none; padding: 0; margin: 1.7rem 0 2rem; display: grid; gap: 1rem; }
 .feats li { display: grid; grid-template-columns: 1.2rem 1fr; gap: .3rem; align-items: baseline; }

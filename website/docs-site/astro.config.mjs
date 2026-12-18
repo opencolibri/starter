@@ -31,9 +31,12 @@ export default defineConfig({
     '/import/existing-website': `${base}datasets/build/#from-an-existing-website`,
     '/import/extending': `${base}datasets/extending/`,
     // The pages of the former "Extending" section, moved to the section they extend.
-    '/extending': `${base}commands/custom-plugins/`,
+    '/extending': `${base}plugins/custom-plugins/`,
     '/extending/toolbox': `${base}getting-started/toolbox/`,
     '/extending/tasks': `${base}commands/custom-tasks/`,
+    // The plugin pages, formerly under "Commands", moved to their own section.
+    '/commands/plugins': `${base}plugins/`,
+    '/commands/custom-plugins': `${base}plugins/custom-plugins/`,
   },
   markdown: {
     processor: unified({
@@ -68,6 +71,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Introduction', slug: 'index' },
         { label: 'Getting started', items: [{ autogenerate: { directory: 'getting-started' } }] },
+        { label: 'Plugins', items: [{ autogenerate: { directory: 'plugins' } }] },
         { label: 'Commands', items: [{ autogenerate: { directory: 'commands' } }] },
         { label: 'Themes', items: themesSidebar(resolve(fileURLToPath(new URL('.', import.meta.url)), docsDir)) },
         { label: 'Datasets', items: [{ autogenerate: { directory: 'datasets' } }] },
