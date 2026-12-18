@@ -16,6 +16,18 @@ const docs = 'https://starter.opencolibri.org/docs/';
 const salesKitDocs = `${docs}sales-kit/`;
 const devKitDocs = `${docs}dev-kit/`;
 const opencolibri = 'https://opencolibri.org/';
+const packagesDocs = `${docs}getting-started/packages/`;
+const upsunDocs = `${docs}commands/upsun/`;
+const contributing = 'https://github.com/opencolibri/.github/blob/main/CONTRIBUTING.md';
+// The developers and agencies site: merchants are sent to opencolibri.org.
+const sections = [
+  { id: 'sales-kit', label: t.nav.salesKit },
+  { id: 'developpeurs', label: t.nav.how },
+  { id: 'dev-kit', label: t.nav.devKit },
+  { id: 'packages', label: t.nav.packages },
+  { id: 'deploy', label: t.nav.deploy },
+  { id: 'contribute', label: t.nav.contribute },
+];
 ---
 
 <div class="announce" role="note">
@@ -32,11 +44,8 @@ const opencolibri = 'https://opencolibri.org/';
   <div class="wrap nav-in">
     <a href="#top" class="brand"><img src={asset('images/logo.svg')} alt="" width="36" height="32" class="brand-logo" />Colibri Starter<span class="dot"></span></a>
     <div class="nav-links">
-      <a href="#pourquoi">{t.nav.why}</a>
-      <a href="#souverainete">{t.nav.sovereignty}</a>
-      <a href="#sales-kit">{t.nav.salesKit}</a>
-      <a href="#dev-kit">{t.nav.devKit}</a>
-      <a href="#developpeurs">{t.nav.developers}</a>
+      {sections.slice(0, 4).map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
+      <a href={opencolibri} target="_blank" rel="noopener" class="nav-merchants">{t.nav.merchants}</a>
       <ThemeSwitcher t={t} />
       <a href={repo} target="_blank" rel="noopener" class="btn btn-ghost nav-github">{t.nav.github}</a>
       <a href={docs} target="_blank" rel="noopener" class="btn btn-primary nav-cta">{t.found.ctaDoc}</a>
@@ -47,12 +56,9 @@ const opencolibri = 'https://opencolibri.org/';
   </div>
   <div class="nav-panel" id="nav-panel" hidden>
     <div class="wrap">
-      <a href="#pourquoi">{t.nav.why}</a>
-      <a href="#souverainete">{t.nav.sovereignty}</a>
-      <a href="#sales-kit">{t.nav.salesKit}</a>
-      <a href="#dev-kit">{t.nav.devKit}</a>
-      <a href="#developpeurs">{t.nav.developers}</a>
+      {sections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
       <a href={repo} target="_blank" rel="noopener">{t.nav.github}</a>
+      <a href={opencolibri} target="_blank" rel="noopener">{t.nav.merchants}</a>
       <a href={docs} target="_blank" rel="noopener" class="btn btn-primary">{t.found.ctaDoc}</a>
     </div>
   </div>
@@ -80,9 +86,10 @@ const opencolibri = 'https://opencolibri.org/';
       <h1>{t.hero.title}</h1>
       <p class="lead" set:html={t.hero.leadHtml} />
       <div class="hero-cta">
-        <a href={repo} target="_blank" rel="noopener" class="btn btn-primary">{t.found.ctaGithub}</a>
-        <a href={docs} target="_blank" rel="noopener" class="btn btn-ghost">{t.found.ctaDoc}</a>
+        <a href={docs} target="_blank" rel="noopener" class="btn btn-primary">{t.found.ctaDoc}</a>
+        <a href="#sales-kit" class="btn btn-ghost">{t.hero.ctaSalesKit}</a>
       </div>
+      <p class="hero-merchant">{t.hero.merchant} <a href={opencolibri} target="_blank" rel="noopener">opencolibri.org ↗</a></p>
     </div>
 
     <div class="hero-visual">
@@ -100,84 +107,6 @@ const opencolibri = 'https://opencolibri.org/';
   </div>
 </header>
 
-<section class="own-sec sec-muted" id="pourquoi">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>{t.own.title}</h2>
-      <p class="intro">{t.own.intro}</p>
-    </div>
-
-    <div class="split">
-      <div class="side own">
-        <h3>{t.own.ownTitle}</h3>
-        <ul class="plist">
-          {t.own.ownItems.map((item) => (
-            <li><span class="mark">✓</span><span class="t" set:html={item} /></li>
-          ))}
-        </ul>
-      </div>
-      <div class="side sub">
-        <h3>{t.own.rentTitle}</h3>
-        <ul class="plist">
-          {t.own.rentItems.map((item) => (
-            <li><span class="mark">✕</span><span class="t">{item}</span></li>
-          ))}
-        </ul>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section class="sov-sec" id="souverainete">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>{t.sovereignty.title}</h2>
-      <p class="intro">{t.sovereignty.intro}</p>
-    </div>
-
-    <div class="sov-grid">
-      {t.sovereignty.options.map((option) => (
-        <div class="sov-card">
-          <span class="tag">{option.tag}</span>
-          <h3>{option.title}</h3>
-          <p>{option.p}</p>
-        </div>
-      ))}
-    </div>
-
-    <div class="side own sov-promise">
-      <h3>{t.sovereignty.promiseTitle}</h3>
-      <ul class="plist">
-        {t.sovereignty.promiseItems.map((item) => (
-          <li><span class="mark">✓</span><span class="t">{item}</span></li>
-        ))}
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="experts sec-muted" id="fiabilite">
-  <div class="wrap">
-    <div class="exp-grid">
-      <div class="section-head">
-        <h2>{t.ecosystem.title}</h2>
-        <p class="intro">{t.ecosystem.intro}</p>
-        <p class="exp-link"><a href="https://sylius.com" target="_blank" rel="noopener">{t.ecosystem.link}</a></p>
-      </div>
-
-      <div class="benefits">
-        {t.ecosystem.benefits.map((b) => (
-          <div class="benefit">
-            <span class="bk">{b.title}</span>
-            <p>{b.p}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
-</section>
-
 {t.supporters.logos.length > 0 && (
   <section class="logos-sec" aria-label={t.supporters.label}>
     <div class="wrap logos-in">
@@ -193,7 +122,7 @@ const opencolibri = 'https://opencolibri.org/';
   </section>
 )}
 
-<section class="kit-sec" id="sales-kit">
+<section class="kit-sec sec-muted" id="sales-kit">
   <div class="wrap kit-grid">
     <div class="kit-copy">
       <div class="section-head">
@@ -212,6 +141,50 @@ const opencolibri = 'https://opencolibri.org/';
     <a href={salesKitDocs} target="_blank" rel="noopener" class="kit-visual" tabindex="-1" aria-hidden="true">
       <img src={asset('images/sales-kit-datasets.webp')} alt="" width="1440" height="900" loading="lazy" />
     </a>
+  </div>
+</section>
+
+<section class="found sec-dark" id="developpeurs">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{t.found.title}</h2>
+    </div>
+
+    <div class="grid">
+      <div>
+        <p class="lead" set:html={t.found.leadHtml} />
+        <ul class="feats">
+          {t.found.feats.map((feat) => (
+            <li>
+              <span class="k">-</span>
+              <span class="ft" set:html={feat.html} />
+            </li>
+          ))}
+        </ul>
+        <div class="found-cta">
+          <a href={repo} target="_blank" rel="noopener" class="btn btn-em">{t.found.ctaGithub}</a>
+          <a href={docs} target="_blank" rel="noopener" class="btn btn-light">{t.found.ctaDoc}</a>
+        </div>
+      </div>
+
+      <div class="term" aria-hidden="true">
+        <div class="bar">
+          <i style="background:var(--cyan-ink)"></i><i style="background:var(--cyan-ink)"></i><i style="background:var(--line)"></i>
+          <span class="p">{t.found.termPath}</span>
+        </div>
+        <div class="body">
+          {t.found.termLines.map((line, i) => (
+            <>
+              {i > 0 && line.type === 'cmd' && <br />}
+              <div class={line.type}>{line.text}</div>
+            </>
+          ))}
+          <br />
+          <div class="cmd"><span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -238,47 +211,57 @@ const opencolibri = 'https://opencolibri.org/';
   </div>
 </section>
 
-<section class="found sec-dark" id="developpeurs">
+<section class="pkg-sec" id="packages">
   <div class="wrap">
     <div class="section-head">
-      <h2>{t.found.dev.title}</h2>
+      <h2>{t.packages.title}</h2>
+      <p class="intro">{t.packages.intro}</p>
+    </div>
+    <ul class="pkg-grid">
+      {t.packages.items.map((pkg) => (
+        <li>
+          <a href={`https://github.com/opencolibri/${pkg.name}`} target="_blank" rel="noopener" class="pkg">
+            <span class="pkg-name">{pkg.name}</span>
+            <span class="pkg-desc">{pkg.p}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a href={packagesDocs} target="_blank" rel="noopener" class="pkg-all">{t.packages.all}</a>
+  </div>
+</section>
+
+<section class="sov-sec sec-muted" id="deploy">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{t.deploy.title}</h2>
+      <p class="intro">{t.deploy.intro}</p>
     </div>
 
-    <div class="grid">
-      <div>
-        <p class="lead" set:html={t.found.leadHtml} />
-        <ul class="feats">
-          {t.found.feats.map((feat) => (
-            <li>
-              <span class="k">-</span>
-              <span class="ft" set:html={feat.html} />
-            </li>
-          ))}
-        </ul>
-        <div class="found-cta">
-          <a href={repo} target="_blank" rel="noopener" class="btn btn-em">{t.found.ctaGithub}</a>
-          <a href={docs} target="_blank" rel="noopener" class="btn btn-light">{t.found.ctaDoc}</a>
+    <div class="sov-grid">
+      {t.deploy.options.map((option, i) => (
+        <div class="sov-card">
+          <span class="tag">{option.tag}</span>
+          <h3>{option.title}</h3>
+          <p>{option.p}</p>
+          {i === 1 && <p class="sov-link"><a href={upsunDocs} target="_blank" rel="noopener">{t.deploy.upsun}</a></p>}
         </div>
-      </div>
-
-      <div class="term" aria-hidden="true">
-        <div class="bar">
-          <i style="background:#1dcada"></i><i style="background:#1dcada"></i><i style="background:#1b3d42"></i>
-          <span class="p">{t.found.termPath}</span>
-        </div>
-        <div class="body">
-          {t.found.termLines.map((line, i) => (
-            <>
-              {i > 0 && line.type === 'cmd' && <br />}
-              <div class={line.type}>{line.text}</div>
-            </>
-          ))}
-          <br />
-          <div class="cmd"><span class="cursor"></span></div>
-        </div>
-      </div>
+      ))}
     </div>
+  </div>
+</section>
 
+<section class="contrib-sec" id="contribute">
+  <div class="wrap contrib-in">
+    <div class="section-head">
+      <h2>{t.contribute.title}</h2>
+      <p class="intro">{t.contribute.intro}</p>
+    </div>
+    <div class="contrib-cta">
+      <a href={`${repo}/issues`} target="_blank" rel="noopener" class="btn btn-primary">{t.contribute.ctaIssues}</a>
+      <a href={contributing} target="_blank" rel="noopener" class="btn btn-ghost">{t.contribute.ctaGuide}</a>
+      <a href={`${opencolibri}#organization`} target="_blank" rel="noopener" class="btn btn-ghost">{t.contribute.ctaOrg}</a>
+    </div>
   </div>
 </section>
 
@@ -292,17 +275,13 @@ const opencolibri = 'https://opencolibri.org/';
       <div class="cols">
         <div class="col">
           <h4>{t.footer.product}</h4>
-          <a href="#pourquoi">{t.nav.why}</a>
-          <a href="#souverainete">{t.nav.sovereignty}</a>
-          <a href="#sales-kit">{t.nav.salesKit}</a>
-          <a href="#dev-kit">{t.nav.devKit}</a>
-          <a href="#developpeurs">{t.nav.developers}</a>
-          <a href={opencolibri} target="_blank" rel="noopener">OpenColibri ↗</a>
+          {sections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
         </div>
         <div class="col">
           <h4>{t.footer.resources}</h4>
-          <a href={repo} target="_blank" rel="noopener">GitHub ↗</a>
           <a href={docs} target="_blank" rel="noopener" class="hl">{t.found.ctaDoc}</a>
+          <a href={repo} target="_blank" rel="noopener">GitHub ↗</a>
+          <a href={opencolibri} target="_blank" rel="noopener">OpenColibri ↗</a>
           <a href="https://sylius.com" target="_blank" rel="noopener">Sylius.com ↗</a>
         </div>
       </div>

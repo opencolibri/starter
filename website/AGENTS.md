@@ -20,6 +20,10 @@ The site is built with **Astro** from `src/`.
 | CSS | `src/styles/global.css` |
 | Build | `npm run build` → `dist/` |
 
+The base styles of `src/styles/global.css` are shared with opencolibri.org (`opencolibri/opencolibri.github.io`):
+keep them in line. The "Colibri Starter look" block at the end of the file is this site's own (violet accent, dot grid
+behind the hero screenshot, monospace labels): put what sets the two sites apart there, and check its WCAG AA contrast in both schemes.
+
 Do not edit a legacy root `index.html` if present. Prototype HTML files outside `src/` are not part of the build.
 
 ## Commands
