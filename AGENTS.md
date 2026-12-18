@@ -206,7 +206,7 @@ An installer whose plugin ships no migration takes `Database::mappedSchema()` be
 migration with `Database::generatePluginMigration()`; a remover starts with `PluginRemoval::start()` (with the
 namespace of the migrations the plugin ships) and ends with `$removal->finish()`. When the plugin migrations cannot be
 rolled back on every platform (a `down()` written for MySQL only), pass `rollbackWithDiff: true`. See
-`docs/commands/plugins.md` (Plugin migrations).
+`docs/plugins/migrations.md`.
 
 ## Code shipped into the application
 

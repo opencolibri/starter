@@ -93,7 +93,7 @@
         "html": "<code>sylius:init</code> creates the project: Docker, Sylius, database, assets, fixtures and tests."
       },
       {
-        "html": "<code>sylius:add</code> installs, configures and migrates a plugin. <code>sylius:remove</code> takes it out again, configuration and migrations included."
+        "html": "<a href=\"https://starter.opencolibri.org/docs/plugins/\" target=\"_blank\" rel=\"noopener\"><code>sylius:add</code></a> installs, configures and migrates a plugin. <code>sylius:remove</code> takes it out again, configuration and migrations included."
       },
       {
         "html": "<code>sylius:theme:setup</code> switches the whole store theme, removing the previous one first."

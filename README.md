@@ -35,7 +35,7 @@ existing Castor project.
 
 | Command                                                        | Package                  |
 |----------------------------------------------------------------|--------------------------|
-| [`castor sylius:add` / `sylius:remove`](docs/commands/plugins.md) | `opencolibri/starter-plugins` |
+| [`castor sylius:add` / `sylius:remove`](docs/plugins/index.md)    | `opencolibri/starter-plugins` |
 | [`castor sylius:theme:setup`](docs/commands/themes.md)          | `opencolibri/starter-themes`  |
 | [`castor sylius:menu:remove`](docs/commands/admin-menu.md)      | `opencolibri/starter-menu`    |
 | [`castor sylius:dataset:*`](docs/datasets/index.md)             | `opencolibri/starter-fixtures`, `opencolibri/starter-dataset-builder`, `opencolibri/starter-datasets` |
@@ -58,9 +58,13 @@ Read it online at [starter.opencolibri.org/docs](https://starter.opencolibri.org
 
 - **Getting started**: [Introduction](docs/index.md), [Installation](docs/getting-started/installation.md),
   [Packages](docs/getting-started/packages.md), [App and helpers](docs/getting-started/toolbox.md)
-- **Commands**: [Plugins](docs/commands/plugins.md), [Themes](docs/commands/themes.md),
-  [Admin menu](docs/commands/admin-menu.md), [Upsun](docs/commands/upsun.md),
-  [Your own plugins](docs/commands/custom-plugins.md), [Your own tasks](docs/commands/custom-tasks.md)
+- **Plugins**: [Add or remove plugins](docs/plugins/index.md), [Payment gateways](docs/plugins/payment.md),
+  [Security and privacy](docs/plugins/security.md), [Catalog and content](docs/plugins/catalog.md),
+  [Shipping](docs/plugins/shipping.md), [Orders and customers](docs/plugins/orders.md),
+  [Developer tools](docs/plugins/developer-tools.md), [Plugin migrations](docs/plugins/migrations.md),
+  [Your own plugins](docs/plugins/custom-plugins.md)
+- **Commands**: [Themes](docs/commands/themes.md), [Admin menu](docs/commands/admin-menu.md),
+  [Upsun](docs/commands/upsun.md), [Your own tasks](docs/commands/custom-tasks.md)
 - **Themes**: [All themes](docs/themes/index.md), [Light and dark schemes](docs/themes/color-schemes.md),
   [Header layout](docs/themes/header-layout.md), [Your own themes](docs/themes/custom-themes.md)
 - **Datasets**: [Overview](docs/datasets/index.md), [Build a dataset](docs/datasets/build.md),

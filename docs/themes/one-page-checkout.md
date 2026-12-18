@@ -5,7 +5,7 @@ sidebar:
   order: 97
 ---
 
-The [`live_one_page_checkout` plugin](../commands/plugins.md) replaces the checkout steps with a single page
+The [`live_one_page_checkout` plugin](../plugins/orders.md) replaces the checkout steps with a single page
 (`/checkout/one-page`) on the channels that enable it. Every theme styles that page like its checkout steps, in both
 [color schemes](color-schemes.md): there is nothing to configure.
 

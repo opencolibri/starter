@@ -2,10 +2,10 @@
 title: Your own plugins
 description: Register your own plugins in the sylius:add and sylius:remove commands, from your castor.php or a Composer package.
 sidebar:
-  order: 6
+  order: 9
 ---
 
-The [plugin list](plugins.md) is not closed: you can add your own plugins to `sylius:add` and `sylius:remove`, from
+The [plugin list](index.md) is not closed: you can add your own plugins to `sylius:add` and `sylius:remove`, from
 your own `castor.php` (or from any file it `import()`s). Once registered, your plugin is offered in the interactive
 prompt of the commands **and** is callable by name on the command line, exactly like a built-in one.
 
@@ -42,7 +42,7 @@ dev-kit **Plugins** page next to the plugin. A class implements `LicensedPluginI
 
 The optional `requires` of an installer lists the names of the plugins it needs, such as `['pickup_point']` for a
 carrier offering pickup points: `sylius:add` installs them first when the shop lacks them, and `sylius:remove` refuses to
-remove them while your plugin is installed (see [Plugin dependencies](plugins.md#plugin-dependencies)). List the plugin
+remove them while your plugin is installed (see [Plugin dependencies](index.md#plugin-dependencies)). List the plugin
 even when your Composer package already requires its package: the installer of the required plugin is what wires it
 into the shop (bundle, entities, migrations), and what lets the starter tell it is installed. A class implements
 `DependentPluginInstallerInterface` for the same result. A plugin requiring an unknown plugin installs nothing.
@@ -291,7 +291,7 @@ final readonly class LoyaltyRemover implements RemoverInterface
 ```
 
 Never change the schema with hand-written SQL in an installer or a remover: reuse `Database` and `PluginRemoval`, as
-explained in [Plugin migrations](plugins.md#plugin-migrations).
+explained in [Plugin migrations](migrations.md).
 
 ### Registering the plugins
 
@@ -385,4 +385,4 @@ castor sylius:remove acme_loyalty
   configuration error.
 - **A plugin can also be a task.** Nothing prevents you from adding `#[AsTask]` next to the attribute, if you want
   the very same code to be reachable as a standalone command. A package registers
-  [its own tasks](custom-tasks.md) in `TaskProviderRegistry`, from the same `functions.php`.
+  [its own tasks](../commands/custom-tasks.md) in `TaskProviderRegistry`, from the same `functions.php`.

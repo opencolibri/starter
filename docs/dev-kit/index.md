@@ -173,7 +173,7 @@ Removing a plugin rolls back its migrations, and the Sylius demo data (`dataset:
 dev-kit asks before these steps, or runs them with `--yes`. Plugins without a remover (`media`) cannot be removed by
 the dev-kit.
 
-A plugin comes with the plugins it requires (see [Plugin dependencies](../commands/plugins.md#plugin-dependencies)),
+A plugin comes with the plugins it requires (see [Plugin dependencies](../plugins/index.md#plugin-dependencies)),
 listed in the manifest or not: `plugins: [adyen]` installs `refund` too, and keeps it. The **Plugins** page checks and
 locks them while a checked plugin requires them, and the TUI refuses to uncheck them.
 
@@ -187,7 +187,7 @@ dev-kit records in `var/dev-kit/state.json` of the app:
 - a theme setup that stopped halfway (its hooks are written before its assets build): the theme reads as unknown, and
   the next apply sets it up again;
 - the installed plugins, once the dev-kit changes them. Before that, they are detected from `composer.json`, through
-  the Composer package each installer declares ([`package`](../commands/custom-plugins.md), your own plugins too). From
+  the Composer package each installer declares ([`package`](../plugins/custom-plugins.md), your own plugins too). From
   then on, the record wins: a plugin whose install stopped halfway is in `composer.json`, yet not installed, and the
   next `dev-kit:apply` installs it again.
 
