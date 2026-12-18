@@ -363,3 +363,91 @@ footer { background: var(--paper); border-top: 1px solid var(--line); padding-bl
     outline: none; border-color: var(--teal);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 20%, transparent);
 }
+
+/* ---- Merchants are sent to opencolibri.org ---- */
+.hero-merchant { margin: 1.4rem 0 0; font-size: .93rem; color: var(--ink-soft); }
+.hero-merchant a { color: var(--teal); font-weight: 600; text-underline-offset: 3px; }
+.nav-links a.nav-merchants { color: var(--teal); font-weight: 600; }
+
+/* ---- Packages ---- */
+.pkg-sec .section-head { margin-bottom: clamp(2rem, 4vw, 2.8rem); }
+.pkg-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+@media (max-width: 1000px) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .pkg-grid { grid-template-columns: 1fr; } }
+.pkg-grid li { display: flex; }
+.pkg { display: flex; flex-direction: column; gap: .5rem; width: 100%; padding: 1.3rem 1.35rem; border-radius: 14px;
+    background: var(--card); text-decoration: none; border: 1px solid transparent; transition: border-color .2s, transform .35s var(--ease); }
+.pkg:hover { border-color: var(--teal); transform: translateY(-2px); }
+.pkg-name { font-family: var(--mono); font-size: .86rem; font-weight: 500; color: var(--teal); }
+.pkg-desc { color: var(--ink-soft); font-size: .93rem; line-height: 1.5; }
+.pkg-all { display: inline-block; margin-top: 1.2rem; color: var(--teal); font-weight: 600; text-decoration: none; }
+.pkg-all:hover { text-decoration: underline; }
+
+/* ---- Deploy ---- */
+.sov-sec.sec-muted .sov-card { background: var(--surface); }
+.sov-card .sov-link { margin: 1rem 0 0; }
+.sov-card .sov-link a { color: var(--teal); font-weight: 600; text-decoration: none; }
+.sov-card .sov-link a:hover { text-decoration: underline; }
+
+/* ---- Contribute ---- */
+.contrib-in { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; }
+.contrib-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .pkg { transition: none; }
+}
+
+/* ---- Colibri Starter look ----
+   The rules above are shared with opencolibri.org. This block sets the developer site apart, discreetly: a violet
+   accent instead of the teal one, a dot grid behind the hero screenshot and monospace labels. Contrast (WCAG AA): violet
+   text 7.7:1 on white and 6.9:1 on the muted band, 8.7:1 on the dark page; white on a violet fill 7.7:1. */
+:root {
+    --paper:     light-dark(#ffffff, #0f1020);
+    --paper-2:   light-dark(#f4f1fd, #14132a);
+    --card:      light-dark(#f3f1f9, #18172f);
+    --card-2:    light-dark(#f7f5fc, #1b1a34);
+    --surface:   light-dark(#ffffff, #15142b);
+    --ink:       light-dark(#110f1c, #ecebf5);
+    --ink-soft:  light-dark(#6b6880, #a8a6bd);
+    --line:      light-dark(#e2dcf6, #2a2850);
+    --line-soft: light-dark(#ece8fa, #1f1e3c);
+
+    --teal:      light-dark(#5b34c2, #b7a3ff);
+    --teal-2:    light-dark(#4a28a8, #d1c4ff);
+    --on-teal:   light-dark(#ffffff, #17102e);
+    --cyan:      #b9a6ff;
+    --cyan-2:    #a48cff;
+    --cyan-ink:  #b9a6ff;
+    --deep:      light-dark(#211a45, #1a1638);
+    --mark-soft: light-dark(#7c63c9, #a08be8);
+    --violet:    #5b34c2;
+
+    --hero-glow: light-dark(#cbbcff, #3a2f86);
+    --hero-top:  light-dark(#ebe5fd, #1a1838);
+    --hero-mid:  light-dark(#f4f1fd, #141330);
+
+    --on-dark:       #eeecf8;
+    --on-dark-soft:  #cdc8e6;
+    --on-dark-muted: #a29cc4;
+    --term-bg:       #131027;
+    --shadow-rgb:    40 30 90;
+
+    --grid: light-dark(rgb(91 52 194 / .22), rgb(183 163 255 / .16));
+}
+:root[data-theme='dark'] { --shadow-rgb: 0 0 0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --shadow-rgb: 0 0 0; } }
+
+/* A dot grid behind the screenshot only, fading out towards the text */
+.hero-visual::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background-image: radial-gradient(var(--grid) 1.2px, transparent 1.4px); background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(105deg, transparent 0%, #000 55%);
+    mask-image: linear-gradient(105deg, transparent 0%, #000 55%);
+}
+.hv-stage { z-index: 1; }
+.eyebrow, .sov-card .tag, .announce-tag {
+    font-family: var(--mono); font-weight: 500; letter-spacing: .08em;
+}
+.term { border-color: rgb(183 163 255 / .28); }
+.term .bar { border-bottom-color: rgb(183 163 255 / .16); }
+.pkg { border-radius: 10px; }
