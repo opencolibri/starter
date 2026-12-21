@@ -1,0 +1,9 @@
+# The weight rate tables (Configuration > Shipping table rates) and the "Table rate" calculator of the shipping methods.
+imports:
+    - { resource: "@WebgriffeSyliusTableRateShippingPlugin/config/config.yaml" }
+
+# The migrations the plugin ships are written for MySQL only, and run before the ones of the application: point their
+# namespace to a folder without migrations. The migration generated on install creates its table, on every platform.
+doctrine_migrations:
+    migrations_paths:
+        'Webgriffe\SyliusTableRateShippingPlugin\Migrations': '@WebgriffeSyliusTableRateShippingPlugin/config/doctrine'

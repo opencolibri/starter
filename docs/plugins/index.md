@@ -28,7 +28,7 @@ plugin, a source-available license (`BUSL-1.1`) restricts its production use.
 | [Payment gateways](payment.md)             | `adyen`, `mollie`, `paypal`, `stripe`                                                                    |
 | [Security and privacy](security.md)        | `2fa`, `altcha`, `gdpr`, `recaptcha`                                                                     |
 | [Catalog and content](catalog.md)          | `cms`, `media`, `product_bundle`, `product_document`, `seo`, `sitemap`, `tier_pricing`                   |
-| [Shipping](shipping.md)                    | `chronopost`, `mondial_relay`, `pickup_point`, `shipping_export`                                         |
+| [Shipping](shipping.md)                    | `chronopost`, `mondial_relay`, `pickup_point`, `shipping_export`, `table_rate_shipping`                  |
 | [Orders and customers](orders.md)          | `eu_vat`, `invoicing`, `live_one_page_checkout`, `minimum_order_value`, `refund`, `terms`, `wishlist`    |
 | [Developer tools](developer-tools.md)      | `ai_dev_tools`, `bugsnag`                                                                                |
 
@@ -95,6 +95,7 @@ castor sylius:remove invoicing cms
 | shipping_export        | Remove the shipping gateways and the shipment exports, by BitBag                 | `MIT`      |
 | sitemap                | Remove the sitemap plugin and its generated sitemaps, by Stefan Doorn            | `MIT`      |
 | stripe                 | Stripe payment gateway (Checkout, Payment Element, express checkout), by FLUX-SE | `MIT`      |
+| table_rate_shipping    | Remove the weight rate tables, their shipping methods are disabled, by Webgriffe | `MIT`      |
 | terms                  | Remove the Terms plugin and its terms, by Setono                                 | `MIT`      |
 | tier_pricing           | Remove the Tier Pricing plugin and the price tiers, by Setono                    | `MIT`      |
 | wishlist               | Wishlist plugin for Sylius, by Sylius                                            | `MIT`      |

@@ -8,7 +8,7 @@ sidebar:
 A migration that ran in production cannot be taken back by deleting it: commit the migrations the plugins generate
 in the `migrations/` folder of the shop, so every environment follows.
 
-- Plugins that add tables or columns without shipping migrations (`2fa`, `media`, `minimum_order_value`, `pickup_point`, `product_document`, `seo`, `shipping_export`, `terms`, `tier_pricing`) generate theirs on install,
+- Plugins that add tables or columns without shipping migrations (`2fa`, `media`, `minimum_order_value`, `pickup_point`, `product_document`, `seo`, `shipping_export`, `table_rate_shipping`, `terms`, `tier_pricing`) generate theirs on install,
   with `doctrine:migrations:diff` restricted to the tables they change: it follows the installed plugin version and
   the database platform, and the schema drift of the other tables stays out of it.
 - `sylius:remove` first tells whether the plugin may have been deployed, from git: its package is in the committed
