@@ -101,6 +101,11 @@ $tasks = [
         'src/Plugins/src/Installer/ShippingExportInstaller.php',
         'src/Plugins/src/Remover/ShippingExportRemover.php',
     ]),
+    $plugin('Webgriffe Table Rate Shipping Plugin', 'castor sylius:add table_rate_shipping && castor sylius:remove table_rate_shipping', [
+        'src/Plugins/src/Installer/TableRateShippingInstaller.php',
+        'src/Plugins/src/Remover/TableRateShippingRemover.php',
+        'src/Plugins/resources/table_rate_shipping/',
+    ]),
     $plugin('Setono Terms Plugin', 'castor sylius:add terms && castor sylius:remove terms', [
         'src/Plugins/src/Installer/TermsInstaller.php',
         'src/Plugins/src/Remover/TermsRemover.php',

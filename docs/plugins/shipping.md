@@ -1,20 +1,21 @@
 ---
 title: Shipping
-description: Pickup points, Mondial Relay, Chronopost and shipping export plugins for your Sylius shop.
+description: Pickup points, Mondial Relay, Chronopost, shipping export and table rate shipping plugins for your Sylius shop.
 sidebar:
   order: 5
 ---
 
-Deliver the orders: carriers and pickup points at checkout.
+Deliver the orders: carriers and pickup points at checkout, shipping rates by weight.
 Add them with `castor sylius:add <plugin>` and remove them with `castor sylius:remove <plugin>` (see
 [Add or remove plugins](index.md)).
 
-| Plugin          | Description                                                                                            | License |
-|-----------------|--------------------------------------------------------------------------------------------------------|---------|
-| chronopost      | Chronopost relay points at checkout and shipping labels, by Studio Waaz                                | `MIT`   |
-| mondial_relay   | Mondial Relay pickup points at checkout, a provider of the Setono Pickup Point plugin, by OpenColibri  | `MIT`   |
-| pickup_point    | Pickup point chosen at checkout, for the shipping methods of a carrier, by Setono                      | `MIT`   |
-| shipping_export | Shipping gateways of the carriers, export of the shipments and their labels, by BitBag                 | `MIT`   |
+| Plugin              | Description                                                                                           | License |
+|---------------------|-------------------------------------------------------------------------------------------------------|---------|
+| chronopost          | Chronopost relay points at checkout and shipping labels, by Studio Waaz                               | `MIT`   |
+| mondial_relay       | Mondial Relay pickup points at checkout, a provider of the Setono Pickup Point plugin, by OpenColibri | `MIT`   |
+| pickup_point        | Pickup point chosen at checkout, for the shipping methods of a carrier, by Setono                     | `MIT`   |
+| shipping_export     | Shipping gateways of the carriers, export of the shipments and their labels, by BitBag                | `MIT`   |
+| table_rate_shipping | Shipping rates from weight tables, per channel, by Webgriffe                                          | `MIT`   |
 
 `pickup_point` installs `setono/sylius-pickup-point-plugin` 2.x, the one for Sylius 2, still in alpha: a shipping
 method given a pickup point provider (**Configuration > Shipping methods**, **Pickup point provider**) asks the customer
@@ -49,3 +50,12 @@ no account: choose **Chronopost** as the **Pickup point provider** of a shipping
 **Chronopost** shipping gateway with your contract number, password and addresses, and pick the shipping methods of each
 Chronopost product (Chrono 13, Chrono Relais...). `sylius:remove chronopost` removes the provider from the shipping
 methods that used it, and the Chronopost gateways with their exports.
+
+`table_rate_shipping` installs `webgriffe/sylius-table-rate-shipping-plugin` 2.x: it adds the rate tables
+(**Configuration > Shipping table rates**), each giving the rate of every weight limit in one currency, and the
+**Table rate** calculator of the shipping methods, which picks a table per channel and charges the rate of the order
+weight (the weight of the product variants). A shipping method is not offered for an order heavier than the last limit
+of its table. The migrations the plugin ships are written for MySQL only: its configuration turns them off, and its
+table is migrated by the one generated on install, on every platform. `sylius:remove table_rate_shipping` drops the rate
+tables, and disables the shipping methods that used them, switched to a flat rate to configure before enabling them
+again.
