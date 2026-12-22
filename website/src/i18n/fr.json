@@ -63,6 +63,9 @@
         "html": "<code>sylius:theme:setup</code> change tout le thème de la boutique, en retirant d'abord le précédent."
       },
       {
+        "html": "<a href=\"https://starter.opencolibri.org/docs/contributing/accessibility/\" target=\"_blank\" rel=\"noopener\"><code>qa:a11y</code></a> vérifie les contrastes WCAG 2.1 AA de chaque thème, en clair et en sombre, avant son entrée dans le dépôt."
+      },
+      {
         "html": "<code>sylius:menu:remove</code> masque les entrées du back-office dont vous n'avez pas besoin."
       }
     ],
@@ -134,41 +137,18 @@
   },
   "packages": {
     "title": "Les paquets",
-    "intro": "Colibri Starter est découpé en paquets que vous pouvez installer séparément dans n'importe quel projet Castor.",
-    "items": [
-      {
-        "name": "starter-skeleton",
-        "p": "Démarre un nouveau projet Sylius, prêt à développer, en une commande."
-      },
-      {
-        "name": "starter-core",
-        "p": "Le cœur : service Docker Sylius, installeur et points d'extension des autres paquets."
-      },
-      {
-        "name": "starter-plugins",
-        "p": "Ajoute et retire des plugins Sylius, configuration et migrations comprises."
-      },
-      {
-        "name": "starter-themes",
-        "p": "21 thèmes de boutique prêts à l'emploi, en clair et en sombre."
-      },
-      {
-        "name": "starter-dataset-builder",
-        "p": "Construit un catalogue de démonstration avec l'IA, depuis une description ou un site existant."
-      },
-      {
-        "name": "starter-datasets",
-        "p": "Des catalogues de démonstration prêts à charger, images comprises, sans IA ni réseau."
-      },
-      {
-        "name": "starter-dev-kit",
-        "p": "Décrit la boutique dans starter.yaml et n'applique que ce qui diffère, depuis un back-office ou le terminal."
-      },
-      {
-        "name": "starter-upsun",
-        "p": "Configure, vérifie et déploie une application Sylius sur Upsun."
-      }
-    ],
+    "intro": "Démarrez une nouvelle boutique avec Skeleton, ou installez les paquets séparément dans n'importe quel projet Castor.",
+    "items": {
+      "skeleton": "Démarre un nouveau projet Sylius, prêt à développer.",
+      "core": "Le cœur : service Docker Sylius, installeur et points d'extension des autres paquets.",
+      "plugins": "Ajoute et retire des plugins Sylius, configuration et migrations comprises.",
+      "themes": "21 thèmes de boutique prêts à l'emploi, en clair et en sombre, aux contrastes conformes WCAG 2.1 AA.",
+      "datasets": "Des catalogues de démonstration prêts à charger, images comprises, sans IA ni réseau.",
+      "dataset-builder": "Construit un catalogue de démonstration avec l'IA, depuis une description ou un site existant.",
+      "dev-kit": "Décrit la boutique dans starter.yaml et n'applique que ce qui diffère, depuis un back-office ou le terminal.",
+      "upsun": "Configure, vérifie et déploie une application Sylius sur Upsun."
+    },
+    "template": "Utiliser ce modèle ↗",
     "all": "Tous les paquets et leurs tâches ↗"
   },
   "deploy": {

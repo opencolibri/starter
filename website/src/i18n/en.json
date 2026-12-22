@@ -63,6 +63,9 @@
         "html": "<code>sylius:theme:setup</code> switches the whole store theme, removing the previous one first."
       },
       {
+        "html": "<a href=\"https://starter.opencolibri.org/docs/contributing/accessibility/\" target=\"_blank\" rel=\"noopener\"><code>qa:a11y</code></a> checks the WCAG 2.1 AA contrast of each theme, in light and dark, before it joins the repository."
+      },
+      {
         "html": "<code>sylius:menu:remove</code> hides the back-office entries you don't need."
       }
     ],
@@ -134,41 +137,18 @@
   },
   "packages": {
     "title": "The packages",
-    "intro": "Colibri Starter is split into packages you can install on their own in any Castor project.",
-    "items": [
-      {
-        "name": "starter-skeleton",
-        "p": "Starts a new Sylius project, ready to develop, in one command."
-      },
-      {
-        "name": "starter-core",
-        "p": "The core: Sylius Docker service, installer and the extension points of the other packages."
-      },
-      {
-        "name": "starter-plugins",
-        "p": "Adds and removes Sylius plugins, configuration and migrations included."
-      },
-      {
-        "name": "starter-themes",
-        "p": "21 ready-to-use storefront themes, in light and dark."
-      },
-      {
-        "name": "starter-dataset-builder",
-        "p": "Builds a demo catalog with AI, from a description or from an existing website."
-      },
-      {
-        "name": "starter-datasets",
-        "p": "Demo catalogs ready to load, images included, without AI or network."
-      },
-      {
-        "name": "starter-dev-kit",
-        "p": "Describes the shop in starter.yaml and applies only what differs, from an admin or the terminal."
-      },
-      {
-        "name": "starter-upsun",
-        "p": "Sets up, checks and deploys a Sylius application on Upsun."
-      }
-    ],
+    "intro": "Start a new shop with Skeleton, or install the packages on their own in any Castor project.",
+    "items": {
+      "skeleton": "Starts a new Sylius project, ready to develop.",
+      "core": "The core: Sylius Docker service, installer and the extension points of the other packages.",
+      "plugins": "Adds and removes Sylius plugins, configuration and migrations included.",
+      "themes": "21 ready-to-use storefront themes, in light and dark, with WCAG 2.1 AA contrast.",
+      "datasets": "Demo catalogs ready to load, images included, without AI or network.",
+      "dataset-builder": "Builds a demo catalog with AI, from a description or from an existing website.",
+      "dev-kit": "Describes the shop in starter.yaml and applies only what differs, from an admin or the terminal.",
+      "upsun": "Sets up, checks and deploys a Sylius application on Upsun."
+    },
+    "template": "Use this template ↗",
     "all": "Every package and its tasks ↗"
   },
   "deploy": {
