@@ -2,11 +2,13 @@
   "locale": {
     "label": "Deutsch",
     "hreflang": "de",
-    "match": ["de"]
+    "match": [
+      "de"
+    ]
   },
   "meta": {
-    "title": "Colibri Starter · Ihr souveräner Onlineshop, startklar in wenigen Tagen",
-    "description": "Colibri Starter ist ein Kommandozeilen-Tool, das Ihren kompletten Onlineshop mit einem einzigen Befehl erstellt. Hosten Sie ihn, wo Sie möchten, ohne Provision auf Ihre Umsätze."
+    "title": "Colibri Starter · Sylius-Shops, von der ersten Demo bis zur Produktion",
+    "description": "Colibri Starter ist eine Sammlung von Castor-Befehlen, die einen vollständigen Sylius-Shop erstellt und dann Plugins, Themes und Funktionen hinzufügt oder entfernt. Für Entwickler und Agenturen, von OpenColibri."
   },
   "lang": {
     "label": "Sprache",
@@ -26,11 +28,13 @@
     "byline": "Ein Projekt von OpenColibri"
   },
   "nav": {
-    "why": "Warum Colibri Starter",
-    "sovereignty": "Souveränität",
-    "developers": "Entwickler",
     "salesKit": "Sales Kit",
+    "how": "So funktioniert's",
     "devKit": "Dev-Kit",
+    "packages": "Pakete",
+    "deploy": "Deployment",
+    "contribute": "Mitwirken",
+    "merchants": "Händler ↗",
     "github": "GitHub ↗",
     "menu": "Menü",
     "theme": "Farbschema",
@@ -39,55 +43,15 @@
     "themeDark": "Dunkel"
   },
   "hero": {
-    "title": "Ihr souveräner Onlineshop, startklar in wenigen Tagen.",
-    "leadHtml": "Colibri Starter ist ein Kommandozeilen-Tool, das Ihren kompletten Onlineshop erstellt, bereit zur Anpassung durch Ihr Team oder einen Partner. Hosten Sie ihn, wo Sie möchten, <strong>ohne Provision auf Ihre Umsätze</strong>.",
+    "title": "Sylius-Shops, von der ersten Demo bis zur Produktion.",
+    "leadHtml": "Für Agenturen und Teams, die Sylius-Shops bauen: Zeigen Sie jedem Interessenten seinen eigenen Demo-Shop, starten Sie das Projekt mit einem Befehl und fügen Sie dann Plugins, Themes und Funktionen hinzu, während es wächst. <strong>Die Anwendung bleibt Standard-Sylius</strong>: Jedes Symfony-Team kann sie übernehmen.",
+    "ctaSalesKit": "Das Sales Kit für Agenturen ↓",
+    "merchant": "Sie betreiben einen Shop, statt ihn zu bauen? Themes und Funktionen für Händler finden Sie auf",
     "alt": "Beispiel eines Sylius-Shops: Produktseite"
   },
-  "own": {
-    "title": "Warum Sie eine Abo-Plattform verlassen sollten",
-    "intro": "Auf einer Abo-Plattform zahlen Sie jeden Monat, oft zusätzlich eine Provision auf Ihre Umsätze, und Ihre Daten bleiben beim Anbieter. Mit Colibri Starter bleiben Ihr Shop und Ihre Daten bei Ihnen.",
-    "rentTitle": "Abo-Plattform",
-    "rentItems": [
-      "Das Abo steigt mit Ihrem Umsatz",
-      "Transaktionsgebühren und kostenpflichtige Apps, jeden Monat",
-      "Datenexport nur im Rahmen dessen, was der Anbieter erlaubt",
-      "Die Roadmap bestimmt der Anbieter"
-    ],
-    "ownTitle": "Colibri Starter",
-    "ownItems": [
-      "Kein Plattform-Abo, keine Provision auf Umsätze",
-      "Ihr Shop und Ihre Daten gehören Ihnen",
-      "Wechseln Sie Partner, Hoster oder Lösung, wann immer Sie wollen",
-      "Passen Sie die Funktionen an Ihr Geschäft an"
-    ]
-  },
-  "sovereignty": {
-    "title": "Ein souveräner Shop",
-    "intro": "Sie entscheiden, wo Ihr Shop und die Daten Ihrer Kunden liegen.",
-    "options": [
-      {
-        "tag": "Sie haben eine eigene Infrastruktur",
-        "title": "Inhouse",
-        "p": "Auf Ihren Servern oder in Ihrer Cloud fügt sich Ihr Shop in Ihre bestehende IT-Landschaft ein."
-      },
-      {
-        "tag": "Sie arbeiten mit einem Partner",
-        "title": "Lassen Sie sich beraten",
-        "p": "Ihr Partner empfiehlt das Hosting, das zu Ihrem Traffic, Ihrem Budget und Ihren Anforderungen passt."
-      }
-    ],
-    "promiseTitle": "Was Sie behalten",
-    "promiseItems": [
-      "Ihre Daten, ohne Abhängigkeit von einem Anbieter",
-      "Die Freiheit, den Hoster zu wechseln",
-      "Hosting in Europa, DSGVO-konform"
-    ]
-  },
   "found": {
-    "leadHtml": "Colibri Starter ist eine Sammlung von Castor-Befehlen (<a href=\"https://castor.jolicode.com\" target=\"_blank\" rel=\"noopener\">Moment, was ist Castor?</a>) rund um ein Standard-Sylius-Projekt. Sie erstellen ein Projekt und fügen dann Funktionen hinzu oder entfernen sie, wenn sich Ihre Anforderungen ändern. Ihr Projekt bleibt Standard: Jedes Symfony-Team kann es übernehmen.",
-    "dev": {
-      "title": "Sie sind Entwickler?"
-    },
+    "title": "So funktioniert's",
+    "leadHtml": "Jeder Schritt ist ein Castor-Befehl (<a href=\"https://castor.jolicode.com\" target=\"_blank\" rel=\"noopener\">Moment, was ist Castor?</a>):",
     "feats": [
       {
         "html": "<code>sylius:init</code> erstellt das Projekt: Docker, Sylius, Datenbank, Assets, Fixtures und Tests."
@@ -106,27 +70,56 @@
     "ctaDoc": "Dokumentation ↗",
     "termPath": "~/mein-shop",
     "termLines": [
-      { "type": "cmd", "text": "castor sylius:add cms invoicing" },
-      { "type": "dim", "text": "installieren · konfigurieren · migrieren · bauen" },
-      { "type": "ok", "text": "2 Funktionen aktiviert" },
-      { "type": "cmd", "text": "castor sylius:remove cms" },
-      { "type": "dim", "text": "und macht es sauber rückgängig" },
-      { "type": "ok", "text": "Funktion entfernt" },
-      { "type": "cmd", "text": "castor sylius:theme:setup canvas" },
-      { "type": "dim", "text": "wechselt das komplette Shop-Theme" },
-      { "type": "ok", "text": "Theme aktiviert" }
-    ]
-  },
-  "ecosystem": {
-    "title": "Eine bewährte Grundlage",
-    "intro": "Sylius betreibt seit mehr als zehn Jahren anspruchsvolle Onlineshops. E‑Commerce-Expertise und eine Projekthistorie, mit der nur wenige Lösungen mithalten können.",
-    "link": "Sylius entdecken ↗",
-    "benefits": [
       {
-        "title": "Von der Community getragen",
-        "p": "Partner, Lösungsanbieter und Freelancer halten das Projekt lebendig."
+        "type": "cmd",
+        "text": "castor sylius:add cms invoicing"
+      },
+      {
+        "type": "dim",
+        "text": "installieren · konfigurieren · migrieren · bauen"
+      },
+      {
+        "type": "ok",
+        "text": "2 Funktionen aktiviert"
+      },
+      {
+        "type": "cmd",
+        "text": "castor sylius:remove cms"
+      },
+      {
+        "type": "dim",
+        "text": "und macht es sauber rückgängig"
+      },
+      {
+        "type": "ok",
+        "text": "Funktion entfernt"
+      },
+      {
+        "type": "cmd",
+        "text": "castor sylius:theme:setup canvas"
+      },
+      {
+        "type": "dim",
+        "text": "wechselt das komplette Shop-Theme"
+      },
+      {
+        "type": "ok",
+        "text": "Theme aktiviert"
       }
     ]
+  },
+  "devKit": {
+    "tag": "Dev-Kit",
+    "title": "Bauen Sie Ihren Shop Schritt für Schritt",
+    "intro": "Das Dev-Kit entwickelt Ihren lokalen Sylius-Shop aus einer einzigen Datei weiter, starter.yaml. Es vergleicht, was Sie wollen, mit dem, was läuft, und ändert nur, was abweicht.",
+    "items": [
+      "Katalog, Theme, Sprachen, Währungen und Plugins des Shops, beschrieben in einer Datei",
+      "Der Plan jeder Änderung, bevor sie ausgeführt wird, mit der Dauer jedes Schritts",
+      "Eine Admin-Oberfläche mit Verlauf, oder das Terminal mit castor dev-kit:tui"
+    ],
+    "cta": "Das Dev-Kit entdecken ↗",
+    "altAdmin": "Die Storefront-Seite der Dev-Kit-Administration, mit dem Plan einer Header-Änderung",
+    "altTerminal": "Die Übersicht des Dev-Kits im Terminal, mit dem Plan daneben"
   },
   "salesKit": {
     "tag": "Für Agenturen und Integratoren",
@@ -139,18 +132,68 @@
     ],
     "cta": "Das Sales Kit entdecken ↗"
   },
-  "devKit": {
-    "tag": "Für Entwickler",
-    "title": "Bauen Sie Ihren Shop Schritt für Schritt",
-    "intro": "Das Dev-Kit entwickelt Ihren lokalen Sylius-Shop aus einer einzigen Datei weiter, starter.yaml. Es vergleicht, was Sie wollen, mit dem, was läuft, und ändert nur, was abweicht.",
+  "packages": {
+    "title": "Die Pakete",
+    "intro": "Colibri Starter ist in Pakete aufgeteilt, die Sie einzeln in jedem Castor-Projekt installieren können.",
     "items": [
-      "Katalog, Theme, Sprachen, Währungen und Plugins des Shops, beschrieben in einer Datei",
-      "Der Plan jeder Änderung, bevor sie ausgeführt wird, mit der Dauer jedes Schritts",
-      "Eine Admin-Oberfläche mit Verlauf, oder das Terminal mit castor dev-kit:tui"
+      {
+        "name": "starter-skeleton",
+        "p": "Startet mit einem Befehl ein neues, entwicklungsbereites Sylius-Projekt."
+      },
+      {
+        "name": "starter-core",
+        "p": "Der Kern: Sylius-Docker-Service, Installer und die Erweiterungspunkte der anderen Pakete."
+      },
+      {
+        "name": "starter-plugins",
+        "p": "Fügt Sylius-Plugins hinzu und entfernt sie, samt Konfiguration und Migrationen."
+      },
+      {
+        "name": "starter-themes",
+        "p": "21 einsatzbereite Shop-Themes, hell und dunkel."
+      },
+      {
+        "name": "starter-dataset-builder",
+        "p": "Erstellt einen Demo-Katalog mit KI, aus einer Beschreibung oder einer bestehenden Website."
+      },
+      {
+        "name": "starter-datasets",
+        "p": "Ladefertige Demo-Kataloge, Bilder inklusive, ohne KI und ohne Netzwerk."
+      },
+      {
+        "name": "starter-dev-kit",
+        "p": "Beschreibt den Shop in starter.yaml und wendet nur die Unterschiede an, im Admin oder im Terminal."
+      },
+      {
+        "name": "starter-upsun",
+        "p": "Richtet eine Sylius-Anwendung auf Upsun ein, prüft und deployt sie."
+      }
     ],
-    "cta": "Das Dev-Kit entdecken ↗",
-    "altAdmin": "Die Storefront-Seite der Dev-Kit-Administration, mit dem Plan einer Header-Änderung",
-    "altTerminal": "Die Übersicht des Dev-Kits im Terminal, mit dem Plan daneben"
+    "all": "Alle Pakete und ihre Tasks ↗"
+  },
+  "deploy": {
+    "title": "Deployen, wo Sie wollen",
+    "intro": "Der Shop ist eine Standard-Sylius-Anwendung: Er läuft überall, wo Symfony läuft.",
+    "options": [
+      {
+        "tag": "Ihre Infrastruktur",
+        "title": "Ihre Server oder Ihre Cloud",
+        "p": "Docker, PHP und eine Datenbank: Der Shop wird wie jedes Symfony-Projekt deployt, mit den Werkzeugen, die Ihr Team schon nutzt."
+      },
+      {
+        "tag": "Upsun",
+        "title": "Bereit für Upsun",
+        "p": "castor sylius:upsun:setup bereitet die Upsun-Konfiguration von Sylius Standard vor, und sylius:upsun:check vergleicht sie vor dem Deployment mit Ihrer lokalen Umgebung."
+      }
+    ],
+    "upsun": "Auf Upsun deployen ↗"
+  },
+  "contribute": {
+    "title": "Bauen Sie mit",
+    "intro": "Colibri Starter ist ein OpenColibri-Projekt unter MIT-Lizenz und folgt den Regeln, die für alle Projekte der Organisation gelten.",
+    "ctaIssues": "Offene Issues ↗",
+    "ctaGuide": "Leitfaden für Beiträge ↗",
+    "ctaOrg": "Die Prinzipien von OpenColibri ↗"
   },
   "supporters": {
     "label": "Sie unterstützen Colibri Starter",
