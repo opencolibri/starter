@@ -378,10 +378,14 @@ footer { background: var(--paper); border-top: 1px solid var(--line); padding-bl
 .pkg { display: flex; flex-direction: column; gap: .5rem; width: 100%; padding: 1.3rem 1.35rem; border-radius: 14px;
     background: var(--card); text-decoration: none; border: 1px solid transparent; transition: border-color .2s, transform .35s var(--ease); }
 .pkg:hover { border-color: var(--teal); transform: translateY(-2px); }
-.pkg-name { font-family: var(--mono); font-size: .86rem; font-weight: 500; color: var(--teal); }
+.pkg-name { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
 .pkg-desc { color: var(--ink-soft); font-size: .93rem; line-height: 1.5; }
-.pkg-all { display: inline-block; margin-top: 1.2rem; color: var(--teal); font-weight: 600; text-decoration: none; }
-.pkg-all:hover { text-decoration: underline; }
+.pkg-id { margin-top: auto; padding-top: .5rem; font-family: var(--mono); font-size: .72rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+.pkg-start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-bottom: 1rem;
+    padding: 1.3rem 1.35rem; border-radius: 10px; background: var(--card); }
+.pkg-start-copy { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.pkg-start-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+.pkg-all { justify-content: center; border-color: var(--line); background: none; color: var(--teal); font-weight: 600; }
 
 /* ---- Deploy ---- */
 .sov-sec.sec-muted .sov-card { background: var(--surface); }

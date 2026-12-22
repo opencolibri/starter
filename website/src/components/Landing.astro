@@ -17,6 +17,19 @@ const salesKitDocs = `${docs}sales-kit/`;
 const devKitDocs = `${docs}dev-kit/`;
 const opencolibri = 'https://opencolibri.org/';
 const packagesDocs = `${docs}getting-started/packages/`;
+// The names stay the same in every language, their descriptions are in `packages.items` (src/i18n/*.json).
+const packages = [
+  { id: 'core', name: 'Core' },
+  { id: 'plugins', name: 'Plugins' },
+  { id: 'themes', name: 'Themes' },
+  { id: 'datasets', name: 'Datasets' },
+  { id: 'dataset-builder', name: 'Dataset Builder' },
+  { id: 'dev-kit', name: 'Dev-kit' },
+  { id: 'upsun', name: 'Upsun' },
+] as const;
+const skeleton = 'https://github.com/opencolibri/starter-skeleton';
+const skeletonTemplate = 'https://github.com/new?template_name=starter-skeleton&template_owner=opencolibri';
+const installationDocs = `${docs}getting-started/installation/`;
 const upsunDocs = `${docs}commands/upsun/`;
 const contributing = 'https://github.com/opencolibri/.github/blob/main/CONTRIBUTING.md';
 // The developers and agencies site: merchants are sent to opencolibri.org.
@@ -217,17 +230,29 @@ const sections = [
       <h2>{t.packages.title}</h2>
       <p class="intro">{t.packages.intro}</p>
     </div>
+    <div class="pkg-start">
+      <div class="pkg-start-copy">
+        <h3 class="pkg-name">Skeleton</h3>
+        <span class="pkg-desc">{t.packages.items.skeleton}</span>
+        <a href={skeleton} target="_blank" rel="noopener" class="pkg-id">opencolibri/starter-skeleton</a>
+      </div>
+      <div class="pkg-start-cta">
+        <a href={skeletonTemplate} target="_blank" rel="noopener" class="btn btn-primary">{t.packages.template}</a>
+        <a href={installationDocs} target="_blank" rel="noopener" class="btn btn-ghost">{t.found.ctaDoc}</a>
+      </div>
+    </div>
     <ul class="pkg-grid">
-      {t.packages.items.map((pkg) => (
+      {packages.map((pkg) => (
         <li>
-          <a href={`https://github.com/opencolibri/${pkg.name}`} target="_blank" rel="noopener" class="pkg">
-            <span class="pkg-name">{pkg.name}</span>
-            <span class="pkg-desc">{pkg.p}</span>
+          <a href={`https://github.com/opencolibri/starter-${pkg.id}`} target="_blank" rel="noopener" class="pkg">
+            <h3 class="pkg-name">{pkg.name}</h3>
+            <span class="pkg-desc">{t.packages.items[pkg.id]}</span>
+            <span class="pkg-id">opencolibri/starter-{pkg.id}</span>
           </a>
         </li>
       ))}
+      <li><a href={packagesDocs} target="_blank" rel="noopener" class="pkg pkg-all">{t.packages.all}</a></li>
     </ul>
-    <a href={packagesDocs} target="_blank" rel="noopener" class="pkg-all">{t.packages.all}</a>
   </div>
 </section>
 

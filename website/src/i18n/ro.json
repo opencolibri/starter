@@ -63,6 +63,9 @@
         "html": "<code>sylius:theme:setup</code> schimbă tema întregului magazin și o elimină mai întâi pe cea veche."
       },
       {
+        "html": "<a href=\"https://starter.opencolibri.org/docs/contributing/accessibility/\" target=\"_blank\" rel=\"noopener\"><code>qa:a11y</code></a> verifică contrastul WCAG 2.1 AA al fiecărei teme, în mod luminos și întunecat, înainte de a intra în depozit."
+      },
+      {
         "html": "<code>sylius:menu:remove</code> ascunde intrările din back-office de care nu ai nevoie."
       }
     ],
@@ -134,41 +137,18 @@
   },
   "packages": {
     "title": "Pachetele",
-    "intro": "Colibri Starter e împărțit în pachete pe care le poți instala separat în orice proiect Castor.",
-    "items": [
-      {
-        "name": "starter-skeleton",
-        "p": "Pornește un nou proiect Sylius, gata de dezvoltare, cu o singură comandă."
-      },
-      {
-        "name": "starter-core",
-        "p": "Nucleul: serviciul Docker Sylius, instalatorul și punctele de extensie ale celorlalte pachete."
-      },
-      {
-        "name": "starter-plugins",
-        "p": "Adaugă și elimină pluginuri Sylius, inclusiv configurația și migrările."
-      },
-      {
-        "name": "starter-themes",
-        "p": "21 de teme de magazin gata de folosit, în mod luminos și întunecat."
-      },
-      {
-        "name": "starter-dataset-builder",
-        "p": "Construiește un catalog demo cu AI, dintr-o descriere sau dintr-un site existent."
-      },
-      {
-        "name": "starter-datasets",
-        "p": "Cataloage demo gata de încărcat, inclusiv imaginile, fără AI și fără rețea."
-      },
-      {
-        "name": "starter-dev-kit",
-        "p": "Descrie magazinul în starter.yaml și aplică doar diferențele, din panoul de administrare sau din terminal."
-      },
-      {
-        "name": "starter-upsun",
-        "p": "Configurează, verifică și publică o aplicație Sylius pe Upsun."
-      }
-    ],
+    "intro": "Pornește un magazin nou cu Skeleton sau instalează pachetele separat în orice proiect Castor.",
+    "items": {
+      "skeleton": "Pornește un nou proiect Sylius, gata de dezvoltare.",
+      "core": "Nucleul: serviciul Docker Sylius, instalatorul și punctele de extensie ale celorlalte pachete.",
+      "plugins": "Adaugă și elimină pluginuri Sylius, inclusiv configurația și migrările.",
+      "themes": "21 de teme de magazin gata de folosit, în mod luminos și întunecat, cu contrast WCAG 2.1 AA.",
+      "datasets": "Cataloage demo gata de încărcat, inclusiv imaginile, fără AI și fără rețea.",
+      "dataset-builder": "Construiește un catalog demo cu AI, dintr-o descriere sau dintr-un site existent.",
+      "dev-kit": "Descrie magazinul în starter.yaml și aplică doar diferențele, din panoul de administrare sau din terminal.",
+      "upsun": "Configurează, verifică și publică o aplicație Sylius pe Upsun."
+    },
+    "template": "Folosește acest șablon ↗",
     "all": "Toate pachetele și sarcinile lor ↗"
   },
   "deploy": {
