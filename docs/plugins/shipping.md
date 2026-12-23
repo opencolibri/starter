@@ -9,13 +9,14 @@ Deliver the orders: carriers and pickup points at checkout, shipping rates by we
 Add them with `castor sylius:add <plugin>` and remove them with `castor sylius:remove <plugin>` (see
 [Add or remove plugins](index.md)).
 
-| Plugin              | Description                                                                                           | License |
-|---------------------|-------------------------------------------------------------------------------------------------------|---------|
-| chronopost          | Chronopost relay points at checkout and shipping labels, by Studio Waaz                               | `MIT`   |
-| mondial_relay       | Mondial Relay pickup points at checkout, a provider of the Setono Pickup Point plugin, by OpenColibri | `MIT`   |
-| pickup_point        | Pickup point chosen at checkout, for the shipping methods of a carrier, by Setono                     | `MIT`   |
-| shipping_export     | Shipping gateways of the carriers, export of the shipments and their labels, by BitBag                | `MIT`   |
-| table_rate_shipping | Shipping rates from weight tables, per channel, by Webgriffe                                          | `MIT`   |
+| Plugin               | Description                                                                                            | License |
+|----------------------|--------------------------------------------------------------------------------------------------------|---------|
+| chronopost           | Chronopost relay points at checkout and shipping labels, by Studio Waaz                                | `MIT`   |
+| mondial_relay        | Mondial Relay pickup points at checkout, a provider of the Setono Pickup Point plugin, by OpenColibri  | `MIT`   |
+| mondial_relay_labels | Mondial Relay shipments and shipping labels from the admin, an option of mondial_relay, by OpenColibri | `MIT`   |
+| pickup_point         | Pickup point chosen at checkout, for the shipping methods of a carrier, by Setono                      | `MIT`   |
+| shipping_export      | Shipping gateways of the carriers, export of the shipments and their labels, by BitBag                 | `MIT`   |
+| table_rate_shipping  | Shipping rates from weight tables, per channel, by Webgriffe                                           | `MIT`   |
 
 `pickup_point` installs `setono/sylius-pickup-point-plugin` 2.x, the one for Sylius 2, still in alpha: a shipping
 method given a pickup point provider (**Configuration > Shipping methods**, **Pickup point provider**) asks the customer
@@ -35,12 +36,20 @@ installs first when the shop lacks it: it installs `opencolibri/sylius-mondial-r
 **Mondial Relay** as the **Pickup point provider** of a shipping method. `sylius:remove mondial_relay` removes the
 provider from the shipping methods that used it.
 
+`mondial_relay_labels` is an option of `mondial_relay`: it creates the Mondial Relay shipments and their PDF labels
+from the admin. It requires `mondial_relay` and `shipping_export`, installed first when the shop lacks them, so the
+**Plugins** page of the [dev-kit](../dev-kit/index.md) and `starter.yaml` turn it on and off like any plugin. It adds
+`config/packages/opencolibri_sylius_mondial_relay_labels.yaml` and the empty `MONDIAL_RELAY_API_LOGIN` and
+`MONDIAL_RELAY_API_PASSWORD` of `.env`: set the credentials of the shipment API in `.env.local` (they are not the brand
+code and private key), then create a **Mondial Relay** shipping gateway (**Configuration > Shipping gateways**).
+`sylius:remove mondial_relay_labels` drops the Mondial Relay gateways with their exports, and keeps the relay points.
+
 `shipping_export` installs `bitbag/shipping-export-plugin` 4.x: it adds the shipping gateways of the carriers
 (**Configuration > Shipping gateways**), each linked to shipping methods, and the export of their shipments (**Sales >
 Export shipments**), which books the carrier and saves the shipping label in `shipping_labels/`, ignored by git. It
-brings no carrier: a carrier plugin (`chronopost`) adds its gateway. The plugin ships no migration: its tables are
-migrated by the one generated on install. `sylius:remove shipping_export` drops the gateways and the exports; the labels
-already saved stay in `shipping_labels/`.
+brings no carrier: a carrier plugin (`chronopost`, `mondial_relay_labels`) adds its gateway. The plugin ships no
+migration: its tables are migrated by the one generated on install. `sylius:remove shipping_export` drops the gateways
+and the exports; the labels already saved stay in `shipping_labels/`.
 
 `chronopost` installs `waaz/chronopost-plugin` 2.x, Studio Waaz's continuation for Sylius 2 of the Ikuzo plugin, and
 requires `pickup_point` and `shipping_export`, installed first when the shop lacks them. It needs the PHP `soap`

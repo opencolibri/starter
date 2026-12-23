@@ -11,6 +11,7 @@ use OpenColibri\Starter\Core\Component\ComponentChoices;
 use OpenColibri\Starter\Core\Component\InstallerInterface;
 use OpenColibri\Starter\Core\Component\RemoverInterface;
 use OpenColibri\Starter\Plugins\Installer\DependentPluginInstallerInterface;
+use OpenColibri\Starter\Plugins\Installer\DetectablePluginInstallerInterface;
 use OpenColibri\Starter\Plugins\Installer\GroupedPluginInstallerInterface;
 use OpenColibri\Starter\Plugins\Installer\LicensedPluginInstallerInterface;
 use OpenColibri\Starter\Plugins\Installer\PluginInstallerInterface;
@@ -252,7 +253,7 @@ final class PluginTasks
 
     /**
      * @return list<string> the plugins whose Composer package (PluginInstallerInterface::package()) the app requires,
-     *                      custom ones included
+     *                      custom ones included, unless they tell it themselves (DetectablePluginInstallerInterface)
      */
     public static function installed(string $directory): array
     {
@@ -268,7 +269,12 @@ final class PluginTasks
             \is_array($composer['require-dev'] ?? null) ? $composer['require-dev'] : [],
         ));
 
-        return array_keys(array_filter(self::packages(), static fn(string $package): bool => \in_array($package, $packages, true)));
+        return array_keys(array_filter(self::packages(), static function (string $package, string $plugin) use ($packages, $directory): bool {
+            $installer = self::$installers[$plugin];
+
+            return \in_array($package, $packages, true)
+                && (!$installer instanceof DetectablePluginInstallerInterface || $installer->isInstalled($directory));
+        }, \ARRAY_FILTER_USE_BOTH));
     }
 
     /**

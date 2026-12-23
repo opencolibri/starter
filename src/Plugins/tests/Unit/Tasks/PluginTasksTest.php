@@ -16,6 +16,8 @@ use OpenColibri\Starter\Plugins\Installer\CmsInstaller;
 use OpenColibri\Starter\Plugins\Installer\GroupedPluginInstallerInterface;
 use OpenColibri\Starter\Plugins\Installer\LiveOnePageCheckoutInstaller;
 use OpenColibri\Starter\Plugins\Installer\MollieInstaller;
+use OpenColibri\Starter\Plugins\Installer\MondialRelayInstaller;
+use OpenColibri\Starter\Plugins\Installer\MondialRelayLabelsInstaller;
 use OpenColibri\Starter\Plugins\Installer\PaypalInstaller;
 use OpenColibri\Starter\Plugins\Installer\StripeInstaller;
 use OpenColibri\Starter\Plugins\Installer\ProductBundleInstaller;
@@ -27,6 +29,7 @@ use Symfony\Component\Console\Exception\MissingInputException;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\Filesystem\Filesystem;
 
 #[CoversClass(PluginTasks::class)]
 final class PluginTasksTest extends TestCase
@@ -411,6 +414,25 @@ final class PluginTasksTest extends TestCase
         static::assertSame(['install cms'], $calls);
     }
 
+    public function testItTellsTheMondialRelayLabelsFromThePluginThatSharesTheirPackage(): void
+    {
+        PluginTasks::addInstaller(new MondialRelayInstaller());
+        PluginTasks::addInstaller(new MondialRelayLabelsInstaller());
+        $this->writeComposerJson([MondialRelayInstaller::PACKAGE]);
+
+        static::assertSame(['mondial_relay'], PluginTasks::installed($this->tempDir));
+
+        $config = $this->tempDir . '/' . MondialRelayLabelsInstaller::CONFIG;
+        mkdir(\dirname($config), 0o777, true);
+        touch($config);
+
+        static::assertSame(['mondial_relay', 'mondial_relay_labels'], PluginTasks::installed($this->tempDir));
+
+        $this->writeComposerJson([]);
+
+        static::assertSame([], PluginTasks::installed($this->tempDir));
+    }
+
     public function testItListsTheRequirementsOfEachPlugin(): void
     {
         PluginTasks::addInstaller(new CmsInstaller());
@@ -445,7 +467,6 @@ final class PluginTasksTest extends TestCase
 
     protected function tearDown(): void
     {
-        @unlink($this->tempDir . '/composer.json');
-        @rmdir($this->tempDir);
+        (new Filesystem())->remove($this->tempDir);
     }
 }

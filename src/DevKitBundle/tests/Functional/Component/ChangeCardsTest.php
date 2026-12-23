@@ -83,6 +83,26 @@ final class ChangeCardsTest extends ComponentTestCase
         static::assertSame(['refund', 'pickup_point', 'mondial_relay'], $wanted['plugins']);
     }
 
+    public function testCheckingAPluginLocksTheOnesItRequiresThroughOthers(): void
+    {
+        $plugins = [
+            ...$this->catalog['plugins'],
+            ['name' => 'pickup_point', 'description' => 'Pickup points', 'removable' => true, 'requires' => [], 'category' => null],
+            ['name' => 'mondial_relay', 'description' => 'Mondial Relay', 'removable' => true, 'requires' => ['pickup_point'], 'category' => null],
+            ['name' => 'mondial_relay_labels', 'description' => 'Mondial Relay labels', 'removable' => true, 'requires' => ['mondial_relay'], 'category' => null],
+        ];
+        $component = $this->createAdminLiveComponent('DevKit:PluginsPicker', ['state' => $this->state, 'plugins' => $plugins]);
+        $component->set('selected', ['mondial_relay_labels']);
+        $crawler = $component->render()->crawler();
+
+        foreach (['pickup_point' => 'mondial_relay', 'mondial_relay' => 'mondial_relay_labels'] as $plugin => $requiredBy) {
+            $input = $crawler->filter(\sprintf('input[value="%s"]', $plugin));
+            static::assertNotNull($input->attr('checked'));
+            static::assertNotNull($input->attr('disabled'));
+            static::assertStringContainsString('required by ' . $requiredBy, $input->closest('li')?->text() ?? '');
+        }
+    }
+
     public function testCheckingAPluginShowsThePlanThenStartsIt(): void
     {
         $component = $this->createAdminLiveComponent('DevKit:PluginsPicker', ['state' => $this->state, 'plugins' => $this->catalog['plugins']]);

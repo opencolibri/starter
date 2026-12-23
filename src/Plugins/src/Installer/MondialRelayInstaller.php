@@ -18,8 +18,8 @@ final readonly class MondialRelayInstaller implements GroupedPluginInstallerInte
 
     public const string BUNDLE = 'OpenColibri\\SyliusMondialRelayPlugin\\OpenColibriSyliusMondialRelayPlugin';
 
-    /** The 0.x versions, until the plugin is stable. */
-    public const string CONSTRAINT = '^0.1';
+    /** The 0.x versions, until the plugin is stable: 0.3 is the first one with the labels (mondial_relay_labels). */
+    public const string CONSTRAINT = '^0.3';
 
     public const string CONFIG = 'config/packages/opencolibri_sylius_mondial_relay.yaml';
 
