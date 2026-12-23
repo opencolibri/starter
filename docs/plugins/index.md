@@ -23,14 +23,14 @@ of the plugin, to credit its authors. The **License** column of each category pa
 also shown in brackets in the interactive prompt and next to the plugin in the dev-kit: check it before you deploy a
 plugin, a source-available license (`BUSL-1.1`) restricts its production use.
 
-| Category                                   | Plugins                                                                                                  |
-|--------------------------------------------|----------------------------------------------------------------------------------------------------------|
-| [Payment gateways](payment.md)             | `adyen`, `mollie`, `paypal`, `stripe`                                                                    |
-| [Security and privacy](security.md)        | `2fa`, `altcha`, `gdpr`, `recaptcha`                                                                     |
-| [Catalog and content](catalog.md)          | `cms`, `media`, `product_bundle`, `product_document`, `seo`, `sitemap`, `tier_pricing`                   |
-| [Shipping](shipping.md)                    | `chronopost`, `mondial_relay`, `pickup_point`, `shipping_export`, `table_rate_shipping`                  |
-| [Orders and customers](orders.md)          | `eu_vat`, `invoicing`, `live_one_page_checkout`, `minimum_order_value`, `refund`, `terms`, `wishlist`    |
-| [Developer tools](developer-tools.md)      | `ai_dev_tools`, `bugsnag`                                                                                |
+| Category                                   | Plugins                                                                                                         |
+|--------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| [Payment gateways](payment.md)             | `adyen`, `mollie`, `paypal`, `stripe`                                                                           |
+| [Security and privacy](security.md)        | `2fa`, `altcha`, `gdpr`, `recaptcha`                                                                            |
+| [Catalog and content](catalog.md)          | `cms`, `media`, `product_bundle`, `product_document`, `seo`, `sitemap`, `tier_pricing`                          |
+| [Shipping](shipping.md)                    | `chronopost`, `mondial_relay`, `mondial_relay_labels`, `pickup_point`, `shipping_export`, `table_rate_shipping` |
+| [Orders and customers](orders.md)          | `eu_vat`, `invoicing`, `live_one_page_checkout`, `minimum_order_value`, `refund`, `terms`, `wishlist`           |
+| [Developer tools](developer-tools.md)      | `ai_dev_tools`, `bugsnag`                                                                                       |
 
 ### Choosing the plugins interactively
 
@@ -85,6 +85,7 @@ castor sylius:remove invoicing cms
 | minimum_order_value    | Remove the minimum order value of the channels, by bitExpert                     | `MIT`      |
 | mollie                 | Mollie payment gateway (cards, iDEAL, Bancontact, Klarna...), by Sylius          | `MIT`      |
 | mondial_relay          | Remove the Mondial Relay pickup points, by OpenColibri                           | `MIT`      |
+| mondial_relay_labels   | Remove the Mondial Relay labels and shipping gateways, by OpenColibri            | `MIT`      |
 | paypal                 | PayPal payment gateway (PayPal Commerce Platform), by Sylius                     | `MIT`      |
 | pickup_point           | Remove the Pickup Point plugin and the chosen pickup points, by Setono           | `MIT`      |
 | product_bundle         | Remove the product bundles, by Sylius                                            | `MIT`      |

@@ -100,14 +100,16 @@ final class PluginsPicker
     }
 
     /**
-     * @return array<string, list<string>> the checked plugins that require each plugin, by plugin
+     * @return array<string, list<string>> the wanted plugins that require each plugin, by plugin: the checked ones, and
+     *                                     the ones they require
      */
     public function getRequiredBy(): array
     {
         $requiredBy = [];
+        $wanted = $this->getWantedPlugins();
 
         foreach ($this->plugins as $plugin) {
-            if (!\in_array($plugin['name'] ?? null, $this->selected, true)) {
+            if (!\in_array($plugin['name'] ?? null, $wanted, true)) {
                 continue;
             }
 

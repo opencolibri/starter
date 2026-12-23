@@ -94,6 +94,12 @@ $tasks = [
         'src/Plugins/src/Installer/MondialRelayInstaller.php',
         'src/Plugins/src/Remover/MondialRelayRemover.php',
     ]),
+    // Adding the labels installs Pickup Point, Mondial Relay and Shipping Export first, which are removed after them.
+    $plugin('OpenColibri Mondial Relay Labels', 'castor sylius:add mondial_relay_labels && castor sylius:remove mondial_relay_labels mondial_relay shipping_export pickup_point', [
+        'src/Plugins/src/Installer/MondialRelayInstaller.php',
+        'src/Plugins/src/Installer/MondialRelayLabelsInstaller.php',
+        'src/Plugins/src/Remover/MondialRelayLabelsRemover.php',
+    ]),
     // Adding Chronopost installs Pickup Point and Shipping Export first, which are removed after it.
     $plugin('Waaz Chronopost and BitBag Shipping Export Plugins', 'castor sylius:add chronopost && castor sylius:remove chronopost shipping_export pickup_point', [
         'src/Plugins/src/Installer/ChronopostInstaller.php',
