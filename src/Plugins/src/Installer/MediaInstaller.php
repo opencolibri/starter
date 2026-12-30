@@ -134,6 +134,7 @@ final readonly class MediaInstaller implements GroupedPluginInstallerInterface, 
         );
 
         $this->createMediaLibraryMenu($app);
+        $this->createMediaLibraryDataManager($app);
 
         foreach (['ProductImage', 'TaxonImage', 'AvatarImage'] as $model) {
             (new PhpFile($app->directory() . '/' . Entity::extending($app, 'Sylius\\Component\\Core\\Model\\' . $model)))
@@ -208,6 +209,80 @@ final readonly class MediaInstaller implements GroupedPluginInstallerInterface, 
                             ->setLabel('media_library')
                             ->setExtra('translation_domain', 'JoliMediaSyliusBundle')
                         ;
+                    }
+                }
+
+                PHP, AppClass::namespaceOf($app, $path)),
+        );
+    }
+
+    /**
+     * The storefront and the admin of Sylius render every image with LiipImagine, which only reads the files uploaded
+     * through Sylius: this makes it read the media library too, wherever its files are stored.
+     */
+    private function createMediaLibraryDataManager(App $app): void
+    {
+        if (null !== AppClass::find($app, 'MediaLibraryDataManager')) {
+            return;
+        }
+
+        $path = 'src/Imagine/MediaLibraryDataManager.php';
+
+        fs()->dumpFile(
+            $app->directory() . '/' . $path,
+            \sprintf(<<<'PHP'
+                <?php
+
+                namespace %s;
+
+                use JoliCode\MediaBundle\Library\LibraryContainer;
+                use Liip\ImagineBundle\Binary\BinaryInterface;
+                use Liip\ImagineBundle\Binary\Loader\FlysystemV2Loader;
+                use Liip\ImagineBundle\Binary\Loader\LoaderInterface;
+                use Liip\ImagineBundle\Exception\Binary\Loader\NotLoadableException;
+                use Liip\ImagineBundle\Imagine\Data\DataManager;
+                use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
+                use Symfony\Component\DependencyInjection\Attribute\AutowireDecorated;
+                use Symfony\Component\Mime\MimeTypesInterface;
+
+                /**
+                 * Reads an image from the media library when it is not among the files uploaded through Sylius.
+                 */
+                #[AsDecorator('liip_imagine.data.manager')]
+                final class MediaLibraryDataManager extends DataManager
+                {
+                    public function __construct(
+                        #[AutowireDecorated]
+                        private readonly DataManager $dataManager,
+                        private readonly LibraryContainer $libraries,
+                        private readonly MimeTypesInterface $mimeTypes,
+                    ) {
+                    }
+
+                    public function find($filter, $path): BinaryInterface
+                    {
+                        try {
+                            return $this->dataManager->find($filter, $path);
+                        } catch (NotLoadableException) {
+                            $library = $this->libraries->getDefault()->getOriginalStorage()->getFilesystem();
+
+                            return (new FlysystemV2Loader($this->mimeTypes, $library))->find($path);
+                        }
+                    }
+
+                    public function addLoader($filter, LoaderInterface $loader): void
+                    {
+                        $this->dataManager->addLoader($filter, $loader);
+                    }
+
+                    public function getLoader($filter): LoaderInterface
+                    {
+                        return $this->dataManager->getLoader($filter);
+                    }
+
+                    public function getDefaultImageUrl($filter): ?string
+                    {
+                        return $this->dataManager->getDefaultImageUrl($filter);
                     }
                 }
 

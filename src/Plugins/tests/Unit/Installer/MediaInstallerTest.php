@@ -72,6 +72,32 @@ final class MediaInstallerTest extends TestCase
         static::assertFileDoesNotExist($this->root . '/src/Admin/MediaLibraryMenuListener.php');
     }
 
+    public function testItMakesLiipImagineReadTheMediaLibrary(): void
+    {
+        $this->filesystem->dumpFile($this->root . '/composer.json', '{"autoload": {"psr-4": {"Acme\\\\": "src/"}}}');
+
+        $this->createMediaLibraryDataManager();
+
+        $dataManager = (string) file_get_contents($this->root . '/src/Imagine/MediaLibraryDataManager.php');
+        static::assertStringContainsString('namespace Acme\\Imagine;', $dataManager);
+        static::assertStringContainsString("#[AsDecorator('liip_imagine.data.manager')]", $dataManager);
+    }
+
+    public function testItKeepsTheDataManagerTheDeveloperMoved(): void
+    {
+        $this->filesystem->dumpFile($this->root . '/src/Media/MediaLibraryDataManager.php', '<?php // changed');
+
+        $this->createMediaLibraryDataManager();
+
+        static::assertFileDoesNotExist($this->root . '/src/Imagine/MediaLibraryDataManager.php');
+        static::assertStringEqualsFile($this->root . '/src/Media/MediaLibraryDataManager.php', '<?php // changed');
+    }
+
+    private function createMediaLibraryDataManager(): void
+    {
+        (new \ReflectionMethod(MediaInstaller::class, 'createMediaLibraryDataManager'))->invoke(new MediaInstaller(), $this->app);
+    }
+
     private function createMediaLibraryMenu(): void
     {
         (new \ReflectionMethod(MediaInstaller::class, 'createMediaLibraryMenu'))->invoke(new MediaInstaller(), $this->app);
