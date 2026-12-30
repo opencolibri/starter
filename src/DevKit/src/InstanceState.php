@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OpenColibri\Starter\DevKit;
 
 use OpenColibri\Starter\Core\App;
+use OpenColibri\Starter\Core\Util\MediaStorage;
 use OpenColibri\Starter\Plugins\Tasks\PluginTasks;
 use OpenColibri\Starter\Themes\HeaderLayout;
 
@@ -46,6 +47,7 @@ final readonly class InstanceState
             plugins: $this->installedPlugins(),
             // Only the channel the manifest names: the default one (WEB_STORE, or the only channel) stays implicit.
             channel: $this->channel,
+            mediaStorage: MediaStorage::read($this->app),
         );
     }
 

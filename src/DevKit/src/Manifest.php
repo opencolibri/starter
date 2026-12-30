@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OpenColibri\Starter\DevKit;
 
+use OpenColibri\Starter\Core\Util\MediaStorage;
 use Symfony\Component\Yaml\Yaml;
 
 /**
@@ -20,12 +21,17 @@ final readonly class Manifest
     /** The Sylius look, without a theme of opencolibri/starter-themes. */
     public const string DEFAULT_THEME = 'default';
 
+    /** @var array<string, string>|null the environments that do not keep their images on the local disk */
+    public ?array $mediaStorage;
+
     /**
      * @param list<string>|null $locales    the locales of the channel
      * @param list<string>|null $currencies the currencies of the channel, the base one first
      * @param list<string>|null $plugins    the plugins installed by sylius:plugin:add
      * @param string|null       $channel    the code of the channel dev-kit shapes: by default WEB_STORE, or the only
      *                                      channel of the shop
+     * @param array<string, string>|null $mediaStorage the storage of the images of each Symfony environment, the ones
+     *                                                 left out on the local disk (MediaStorage)
      */
     public function __construct(
         public ?string $name = null,
@@ -38,7 +44,10 @@ final readonly class Manifest
         public ?array $currencies = null,
         public ?array $plugins = null,
         public ?string $channel = null,
+        ?array $mediaStorage = null,
     ) {
+        $this->mediaStorage = null === $mediaStorage ? null : MediaStorage::normalize($mediaStorage);
+
         foreach ($locales ?? [] as $code) {
             self::assertLocale($code);
         }
@@ -90,7 +99,7 @@ final readonly class Manifest
      */
     public static function fromArray(array $data): self
     {
-        $unknown = array_diff(array_keys($data), ['shop', 'dataset', 'theme', 'locales', 'currencies', 'plugins']);
+        $unknown = array_diff(array_keys($data), ['shop', 'dataset', 'theme', 'locales', 'currencies', 'plugins', 'media']);
 
         if ([] !== $unknown) {
             throw new \InvalidArgumentException(\sprintf('Unknown setting(s) in the manifest: %s.', implode(', ', $unknown)));
@@ -101,6 +110,7 @@ final readonly class Manifest
         $theme = \is_string($theme) ? ['name' => $theme] : self::map($data, 'theme');
         $header = self::map($theme, 'header');
         $locales = self::map($data, 'locales');
+        $media = self::map($data, 'media');
 
         return new self(
             name: self::string($shop, 'name'),
@@ -113,6 +123,7 @@ final readonly class Manifest
             currencies: self::list($data, 'currencies'),
             plugins: self::list($data, 'plugins'),
             channel: self::string($shop, 'channel'),
+            mediaStorage: \array_key_exists('storage', $media) ? self::map($media, 'storage') : null,
         );
     }
 
@@ -134,6 +145,7 @@ final readonly class Manifest
             'locales' => [] === $locales ? null : $locales,
             'currencies' => $this->currencies,
             'plugins' => $this->plugins,
+            'media' => null === $this->mediaStorage ? null : ['storage' => $this->mediaStorage],
         ], static fn(mixed $value): bool => null !== $value);
     }
 

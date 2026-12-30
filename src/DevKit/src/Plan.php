@@ -35,6 +35,10 @@ final readonly class Plan
     {
         $steps = self::plugins($current, $wanted, $removablePlugins, new PluginDependencies($requirements));
 
+        if (null !== $step = self::media($current, $wanted)) {
+            $steps[] = $step;
+        }
+
         $datasetChanges = null !== $wanted->dataset && $wanted->dataset !== $current->dataset;
         $channel = $wanted->channel ?? $current->channel;
 
@@ -123,6 +127,24 @@ final readonly class Plan
         }
 
         return $steps;
+    }
+
+    private static function media(Manifest $current, Manifest $wanted): ?Step
+    {
+        if (null === $wanted->mediaStorage || $wanted->mediaStorage === ($current->mediaStorage ?? [])) {
+            return null;
+        }
+
+        $storages = [];
+
+        foreach ($wanted->mediaStorage as $environment => $storage) {
+            $storages[] = \sprintf('%s=%s', $environment, $storage);
+        }
+
+        return new Step('media', 'Change the media storage', Step::COST_SHORT, ['sylius:media:storage', ...$storages], [
+            [] === $storages ? 'Every environment keeps its images on the local disk' : \sprintf('%s, the other environments on the local disk', implode(', ', $storages)),
+            'The images already stored are not copied',
+        ]);
     }
 
     private static function channel(Manifest $current, Manifest $wanted): ?Step

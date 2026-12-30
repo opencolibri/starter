@@ -119,6 +119,10 @@ $tasks = [
         'src/Plugins/src/Installer/WishlistInstaller.php',
         'src/Plugins/src/Remover/WishlistRemover.php',
     ]),
+    $plugin('Media Plugin on S3', 'castor sylius:media:storage prod=s3 && castor sylius:add media && castor app:symfony -- lint:container --env=prod', [
+        'src/Plugins/src/Installer/MediaInstaller.php',
+        'src/Core/src/Util/MediaStorage.php',
+    ]),
     $plugin('Custom plugin installers', 'castor sylius:plugin:add test_installer_with_function test_installer_with_class', [
         '.castor/app/TestInstaller.php',
     ]),

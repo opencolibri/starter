@@ -7,7 +7,7 @@ sidebar:
 
 | Package                                                                              | Namespace               | Tasks                                                                 |
 |--------------------------------------------------------------------------------------|-------------------------|-----------------------------------------------------------------------|
-| [`opencolibri/starter-core`](https://github.com/opencolibri/starter-core)       | `OpenColibri\Starter\Core`    | Castor plugin: `SyliusService`, installer, `sylius:fixtures`, helpers |
+| [`opencolibri/starter-core`](https://github.com/opencolibri/starter-core)       | `OpenColibri\Starter\Core`    | Castor plugin: `SyliusService`, installer, `sylius:fixtures`, [`sylius:media:storage`](../commands/media-storage.md), helpers |
 | [`opencolibri/starter-plugins`](https://github.com/opencolibri/starter-plugins) | `OpenColibri\Starter\Plugins` | [`sylius:plugin:add`, `sylius:plugin:remove`](../plugins/index.md) |
 | [`opencolibri/starter-themes`](https://github.com/opencolibri/starter-themes)   | `OpenColibri\Starter\Themes`  | [`sylius:theme:setup`](../commands/themes.md)                         |
 | [`opencolibri/starter-menu`](https://github.com/opencolibri/starter-menu)       | `OpenColibri\Starter\Menu`    | [`sylius:menu:remove`](../commands/admin-menu.md)                     |

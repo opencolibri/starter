@@ -30,6 +30,9 @@ path of the shop. The migrations the plugin ships are written for MySQL and neve
 one generated on install. `sylius:remove product_document` drops the document types and the documents, and keeps the
 uploaded files (`public/media/documents`).
 
+`media` installs `jolicode/media-bundle`. Its library follows the [media storage](../commands/media-storage.md) of the
+shop: the local disk by default, or an S3 bucket.
+
 `seo` installs `dedi/sylius-seo-plugin`: metadata and OpenGraph for the channels, products, taxons and any shop URL
 (**Marketing > SEO**), noindex rules, canonical and hreflang links, breadcrumb and product rich snippets, and Google
 Analytics or Tag Manager per channel. It wires its interfaces and traits onto the `Product`, `ProductVariant`, `Taxon`

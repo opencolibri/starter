@@ -31,6 +31,24 @@ final class PlanTest extends TestCase
         );
     }
 
+    public function testTheMediaStorageChangesOnlyWhenItDiffers(): void
+    {
+        $s3 = new Manifest(mediaStorage: ['prod' => 's3']);
+
+        static::assertSame([['sylius:media:storage', 'prod=s3']], self::commands(Plan::between($this->current, $s3)));
+        static::assertTrue(Plan::between($s3, $s3)->isEmpty());
+        static::assertTrue(Plan::between($s3, new Manifest())->isEmpty());
+        static::assertTrue(Plan::between($this->current, new Manifest(mediaStorage: ['dev' => 'local']))->isEmpty());
+        static::assertSame([['sylius:media:storage']], self::commands(Plan::between($s3, new Manifest(mediaStorage: []))));
+    }
+
+    public function testTheMediaStorageChangesOnceThePluginsAreInstalled(): void
+    {
+        $plan = Plan::between($this->current, new Manifest(plugins: ['refund', 'media'], mediaStorage: ['prod' => 's3']));
+
+        static::assertSame([['sylius:plugin:add', 'media'], ['sylius:media:storage', 'prod=s3']], self::commands($plan));
+    }
+
     public function testTheSameStateNeedsNoStep(): void
     {
         static::assertTrue(Plan::between($this->current, $this->current)->isEmpty());

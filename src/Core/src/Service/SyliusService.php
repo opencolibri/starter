@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OpenColibri\Starter\Core\Service;
 
+use Castor\Attribute\AsArgument;
 use Castor\Attribute\AsRawTokens;
 use Castor\Attribute\AsTask;
 use Castor\Context;
@@ -17,6 +18,7 @@ use OpenColibri\Starter\Core\App;
 use OpenColibri\Starter\Core\Task\TaskProviderRegistry;
 use OpenColibri\Starter\Core\Util\Assets;
 use OpenColibri\Starter\Core\Util\Fixtures;
+use OpenColibri\Starter\Core\Util\MediaStorage;
 
 use function Castor\context;
 use function Castor\Docker\docker_compose;
@@ -93,6 +95,26 @@ class SyliusService extends SymfonyService
             'task' => new AsTask('build', $this->name . ':assets', 'Builds shop/admin Webpack Encore assets'),
             'function' => function (): void {
                 Assets::build(new App($this->getName(), $this->getDirectory()));
+            },
+        ];
+
+        yield [
+            'task' => new AsTask('storage', 'sylius:media', 'Chooses where each environment keeps its images: local (default) or s3'),
+            /**
+             * @param list<string> $storages
+             */
+            'function' => function (
+                #[AsArgument(description: 'Storage of an environment, such as "prod=s3": the ones left out use the local disk')]
+                array $storages = [],
+            ): void {
+                $choice = [];
+
+                foreach ($storages as $storage) {
+                    [$environment, $name] = [...explode('=', $storage, 2), ''];
+                    $choice[$environment] = $name;
+                }
+
+                MediaStorage::apply(new App($this->getName(), $this->getDirectory()), $choice);
             },
         ];
     }

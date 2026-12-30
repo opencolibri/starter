@@ -18,7 +18,7 @@ use OpenColibri\Starter\Themes\HeaderLayout;
  */
 final class ShopState
 {
-    /** @var array{name: ?string, dataset: ?string, theme: ?string, menu: ?string, search: ?string, locale: ?string, locales: ?list<string>, currencies: ?list<string>, plugins: ?list<string>} */
+    /** @var array{name: ?string, dataset: ?string, theme: ?string, menu: ?string, search: ?string, locale: ?string, locales: ?list<string>, currencies: ?list<string>, plugins: ?list<string>, mediaStorage: ?array<string, string>} */
     private array $wanted;
 
     /**
@@ -43,6 +43,7 @@ final class ShopState
             'locales' => $wanted->locales,
             'currencies' => $wanted->currencies,
             'plugins' => $wanted->plugins,
+            'mediaStorage' => $wanted->mediaStorage,
         ];
     }
 

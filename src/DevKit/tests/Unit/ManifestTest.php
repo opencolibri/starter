@@ -12,6 +12,25 @@ use Symfony\Component\Yaml\Yaml;
 #[CoversClass(Manifest::class)]
 final class ManifestTest extends TestCase
 {
+    public function testItReadsTheMediaStorageOfEachEnvironment(): void
+    {
+        $manifest = Manifest::fromArray(['media' => ['storage' => ['prod' => 's3', 'dev' => 'local']]]);
+
+        static::assertSame(['prod' => 's3'], $manifest->mediaStorage);
+        static::assertSame(['media' => ['storage' => ['prod' => 's3']]], $manifest->toArray());
+        static::assertEquals($manifest, Manifest::fromArray(Yaml::parse($manifest->toYaml())));
+
+        static::assertNull(Manifest::fromArray([])->mediaStorage);
+        static::assertSame([], Manifest::fromArray(['media' => ['storage' => []]])->mediaStorage);
+    }
+
+    public function testItRejectsAnUnknownMediaStorage(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        Manifest::fromArray(['media' => ['storage' => ['prod' => 'ftp']]]);
+    }
+
     public function testItReadsEverySetting(): void
     {
         $manifest = Manifest::fromArray(Yaml::parse(<<<'YAML'

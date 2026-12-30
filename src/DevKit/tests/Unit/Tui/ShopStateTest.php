@@ -24,6 +24,14 @@ final class ShopStateTest extends TestCase
         static::assertSame('video-games', $state->show('dataset', current: true));
     }
 
+    public function testItKeepsTheMediaStorageOfTheManifest(): void
+    {
+        $wanted = new Manifest(mediaStorage: ['prod' => 's3']);
+        $state = new ShopState(new Manifest(), $wanted, static fn(Manifest $manifest): array => [], ['themes' => [], 'datasets' => [], 'plugins' => []], []);
+
+        static::assertEquals($wanted, $state->manifest());
+    }
+
     public function testAThemeKeepsAHeaderItSupports(): void
     {
         $state = self::state(new Manifest(theme: 'arena', menu: 'below', search: 'icon'));

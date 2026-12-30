@@ -13,6 +13,7 @@ use OpenColibri\Starter\Core\Util\Composer;
 use OpenColibri\Starter\Core\Util\Database;
 use OpenColibri\Starter\Core\Util\Docker;
 use OpenColibri\Starter\Core\Util\Entity;
+use OpenColibri\Starter\Core\Util\MediaStorage;
 use OpenColibri\Starter\Core\Util\Symfony;
 use OpenColibri\Starter\Core\Util\Yaml;
 use OpenColibri\Starter\Plugins\PluginRemoval;
@@ -132,6 +133,9 @@ final readonly class MediaInstaller implements GroupedPluginInstallerInterface, 
                     JoliCode\MediaBundle\Bridge\Sylius\Admin\Form\Extension\TaxonImageTypeExtension: null
                 YAML,
         );
+
+        // The environments that keep their images on S3 (sylius:media:storage) keep the media library there too.
+        MediaStorage::refresh($app);
 
         $this->createMediaLibraryMenu($app);
 

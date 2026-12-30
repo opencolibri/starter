@@ -6,9 +6,9 @@ sidebar:
 ---
 
 The dev-kit builds your local shop little by little. `starter.yaml` holds the shop you want: its catalog, theme and
-header, name, locales, currencies and plugins. `castor dev-kit:apply` compares it with the running instance and
-changes only what differs, showing what each step costs before it runs. The shop runs from the start: change one
-setting, apply, look at the result, go on.
+header, name, locales, currencies, plugins and media storage. `castor dev-kit:apply` compares it with the running
+instance and changes only what differs, showing what each step costs before it runs. The shop runs from the start:
+change one setting, apply, look at the result, go on.
 
 | Package                              | What it brings                                                                 |
 |--------------------------------------|--------------------------------------------------------------------------------|
@@ -100,10 +100,14 @@ locales:
   enabled: [fr_FR, en_US]
 currencies: [EUR, USD]       # the base currency first
 plugins: [refund, altcha]    # the plugins of `castor sylius:plugin:add`
+media:
+  storage:
+    prod: s3                 # per Symfony environment, local when undefined: see Media storage
 ```
 
 Leave a setting out to leave it as it is: the dev-kit manages only what the manifest lists. An empty `plugins: []`
-does manage the plugins, and removes them all.
+does manage the plugins, and removes them all. An empty `media.storage: {}` brings every environment back to the local
+disk ([Media storage](../commands/media-storage.md)); the admin and the terminal keep this setting, without a card for it.
 
 ### Which channel
 
