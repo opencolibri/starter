@@ -100,6 +100,8 @@ final readonly class MediaInstaller implements GroupedPluginInstallerInterface, 
                 YAML,
         );
 
+        $this->createImportExtension($app);
+
         Yaml::appendToSection(
             $app,
             'config/services.yaml',
@@ -159,6 +161,75 @@ final readonly class MediaInstaller implements GroupedPluginInstallerInterface, 
 
         Database::migrate($app);
         Assets::install($app);
+    }
+
+    /**
+     * The images uploaded before the plugin are not in the media library: the admin forms would submit them empty, and
+     * Sylius removes an image without a file. This form extension imports them when a form shows them.
+     */
+    private function createImportExtension(App $app): void
+    {
+        if (null !== AppClass::find($app, 'ImportSyliusImageExtension')) {
+            return;
+        }
+
+        $path = 'src/Form/Extension/ImportSyliusImageExtension.php';
+
+        fs()->dumpFile(
+            $app->directory() . '/' . $path,
+            \sprintf(<<<'PHP'
+                <?php
+
+                namespace %s;
+
+                use JoliCode\MediaBundle\Bridge\Sylius\Admin\Form\Type\MediaChoiceType;
+                use JoliCode\MediaBundle\Library\LibraryContainer;
+                use JoliCode\MediaBundle\Model\NullMedia;
+                use League\Flysystem\FilesystemOperator;
+                use Symfony\Component\DependencyInjection\Attribute\Autowire;
+                use Symfony\Component\Form\AbstractTypeExtension;
+                use Symfony\Component\Form\Event\PreSetDataEvent;
+                use Symfony\Component\Form\FormBuilderInterface;
+                use Symfony\Component\Form\FormEvents;
+
+                /**
+                 * Imports the images uploaded before the media library into it, when a form shows them: the field of an
+                 * image missing from the library is submitted empty, and Sylius then removes the image.
+                 */
+                final class ImportSyliusImageExtension extends AbstractTypeExtension
+                {
+                    public function __construct(
+                        #[Autowire(service: 'sylius.storage')]
+                        private readonly FilesystemOperator $syliusImages,
+                        private readonly LibraryContainer $libraries,
+                    ) {
+                    }
+
+                    public function buildForm(FormBuilderInterface $builder, array $options): void
+                    {
+                        $builder->addEventListener(FormEvents::PRE_SET_DATA, function (PreSetDataEvent $event) use ($options): void {
+                            $media = $event->getData();
+
+                            // A NullMedia is a path the library has no file for.
+                            if (!$media instanceof NullMedia || !$this->syliusImages->fileExists($media->getPath())) {
+                                return;
+                            }
+
+                            $event->setData($this->libraries->get($options['library'])->getOriginalStorage()->createMedia(
+                                $media->getPath(),
+                                $this->syliusImages->read($media->getPath()),
+                            ));
+                        });
+                    }
+
+                    public static function getExtendedTypes(): iterable
+                    {
+                        yield MediaChoiceType::class;
+                    }
+                }
+
+                PHP, AppClass::namespaceOf($app, $path)),
+        );
     }
 
     /**

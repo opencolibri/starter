@@ -37,6 +37,32 @@ final class MediaInstallerTest extends TestCase
         $this->filesystem->remove($this->root);
     }
 
+    public function testItImportsTheImagesUploadedBeforeThePlugin(): void
+    {
+        $this->filesystem->dumpFile($this->root . '/composer.json', '{"autoload": {"psr-4": {"Acme\\\\": "src/"}}}');
+
+        $this->createImportExtension();
+
+        $extension = (string) file_get_contents($this->root . '/src/Form/Extension/ImportSyliusImageExtension.php');
+        static::assertStringContainsString('namespace Acme\\Form\\Extension;', $extension);
+        static::assertStringContainsString('yield MediaChoiceType::class;', $extension);
+    }
+
+    public function testItKeepsTheImportExtensionTheDeveloperMoved(): void
+    {
+        $this->filesystem->dumpFile($this->root . '/src/Media/ImportSyliusImageExtension.php', '<?php // changed');
+
+        $this->createImportExtension();
+
+        static::assertFileDoesNotExist($this->root . '/src/Form/Extension/ImportSyliusImageExtension.php');
+        static::assertStringEqualsFile($this->root . '/src/Media/ImportSyliusImageExtension.php', '<?php // changed');
+    }
+
+    private function createImportExtension(): void
+    {
+        (new \ReflectionMethod(MediaInstaller::class, 'createImportExtension'))->invoke(new MediaInstaller(), $this->app);
+    }
+
     public function testItCreatesTheMenuListenerInTheSyliusStandardLayout(): void
     {
         $this->filesystem->dumpFile($this->root . '/composer.json', '{"autoload": {"psr-4": {"App\\\\": "src/"}}}');
